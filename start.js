@@ -5,6 +5,19 @@ const BASE_DELAY_MS = 3000;
 const MAX_DELAY_MS = 2 * 60 * 1000;
 const STABLE_AFTER_MS = 60 * 1000;
 let quickExits = 0;
+let child = null;
+let stopping = false;
+
+// Heroku sends SIGTERM on every restart. Wait for the bot to save its WhatsApp session before this parent exits.
+for (const signal of ['SIGTERM', 'SIGINT']) {
+	process.once(signal, () => {
+		stopping = true;
+		if (!child) process.exit(0);
+		child.once('exit', () => process.exit(0));
+		child.kill(signal);
+		setTimeout(() => process.exit(0), 10000).unref?.();
+	});
+}
 
 function restartAfter(startedAt) {
 	quickExits = Date.now() - startedAt < STABLE_AFTER_MS ? quickExits + 1 : 0;
@@ -26,10 +39,12 @@ function start() {
 			p.kill();
 			restartAfter(startedAt);
 		}
-	}).on('exit', code => {
+	}).on('exit', (code, signal) => {
 		console.error('Exited with code:', code);
-		if (restartRequested) return;
-		if (code == '.' || code == 1 || code == 0) restartAfter(startedAt);
+		if (restartRequested || stopping) return;
+		// A signal here means the process was killed (usually out of memory): start it again instead of leaving it dead.
+		if (code == '.' || code == 1 || code == 0 || (code === null && signal)) restartAfter(startedAt);
 	});
+	child = p;
 }
 start();

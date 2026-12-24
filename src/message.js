@@ -570,250 +570,49 @@ return [...text.matchAll(/@([0-9]{5,16}|0)/g)].map(v => v[1] + '@s.whatsapp.net'
 		return fs.promises.unlink(pathFile);
 	}
 
-	 Esteams.sendButtonImage = async (jid, buttons, quoted, opts = {}) => {
-      var image = await prepareWAMessageMedia({
-         image: {
-            url: opts && opts.image ? opts.image : ''
-         }
-      }, {
-         upload: Esteams.waUploadToServer
-      })
-      let message = generateWAMessageFromContent(jid, {
-         viewOnceMessage: {
-            message: {
-               interactiveMessage: {
-                  body: {
-                     text: opts && opts.body ? opts.body : ''
-                  },
-                  footer: {
-                     text: opts && opts.footer ? opts.footer : ''
-                  },
-                  header: {
-                     hasMediaAttachment: true,
-                     imageMessage: image.imageMessage,
-                  },
-                  nativeFlowMessage: {
-                     buttons: buttons,
-                     messageParamsJson: ''
-                  }
-               }
-            }
-         }
-      }, {
-         quoted
-      })
-      return Esteams.relayMessage(jid, message["message"], {
-         messageId: message.key.id
-      })
-   }
+	// Every helper below goes through sendMessage, which adds the node WhatsApp needs to show buttons. Hand-built
+	// relayMessage payloads arrive without their buttons.
+	const flowButtons = (buttons) => (buttons || []).map((b) => (b.name
+		? { name: b.name, buttonParamsJson: typeof b.buttonParamsJson === 'string' ? b.buttonParamsJson : JSON.stringify(b.buttonParamsJson || {}) }
+		: b));
+	const sendFlow = (jid, buttons, quoted, { body = '', footer = '', header, mentions, contextInfo } = {}) => Esteams.sendMessage(jid, {
+		interactive: { body: body || ' ', footer: footer || undefined, header, nativeFlow: { buttons: flowButtons(buttons) } },
+		...(mentions ? { mentions } : {}),
+		...(contextInfo ? { contextInfo } : {}),
+	}, { quoted })
+	const listOf = (sections) => (sections || []).map((s) => ({
+		title: s.title,
+		rows: (s.rows || []).map((r) => ({ id: String(r.id || r.rowId), title: r.title || r.header, description: r.description })),
+	}))
 
-   Esteams.sendButtonVideo = async (jid, buttons, quoted, opts = {}) => {
-      var video = await prepareWAMessageMedia({
-         video: {
-            url: opts && opts.video ? opts.video : ''
-         }
-      }, {
-         upload: Esteams.waUploadToServer
-      })
-      let message = generateWAMessageFromContent(jid, {
-         viewOnceMessage: {
-            message: {
-               interactiveMessage: {
-                  body: {
-                     text: opts && opts.body ? opts.body : ''
-                  },
-                  footer: {
-                     text: opts && opts.footer ? opts.footer : ''
-                  },
-                  header: {
-                     hasMediaAttachment: true,
-                     videoMessage: video.videoMessage,
-                  },
-                  nativeFlowMessage: {
-                     buttons: buttons,
-                     messageParamsJson: ''
-                  }
-               }
-            }
-         }
-      }, {
-         quoted
-      })
-      return Esteams.relayMessage(jid, message["message"], {
-         messageId: message.key.id
-      })
-   }
+	Esteams.sendButtonImage = async (jid, buttons, quoted, opts = {}) =>
+		sendFlow(jid, buttons, quoted, { body: opts.body, footer: opts.footer, header: { image: { url: opts.image } } })
 
-   Esteams.sendList = async (jid, sections, quoted, opts = {}) => {
-      let message = generateWAMessageFromContent(jid, {
-         viewOnceMessage: {
-            message: {
-               interactiveMessage: {
-                  header: {
-                     title: opts && opts.header ? opts.header : ''
-                  },
-                  body: {
-                     text: opts && opts.body ? opts.body : ''
-                  },
-                  nativeFlowMessage: {
-                     buttons: [{
-                        name: 'single_select',
-                        buttonParamsJson: JSON.stringify({
-                           title: opts && opts.title ? opts.title : '',
-                           sections: sections
-                        })
-                     }],
-                     messageParamsJson: ''
-                  }
-               }
-            }
-         }
-      }, {
-         quoted
-      })
-      Esteams.relayMessage(jid, message["message"], {
-         messageId: message.key.id
-      })
-   }
+	Esteams.sendButtonVideo = async (jid, buttons, quoted, opts = {}) =>
+		sendFlow(jid, buttons, quoted, { body: opts.body, footer: opts.footer, header: { video: { url: opts.video } } })
 
+	Esteams.sendList = async (jid, sections, quoted, opts = {}) => Esteams.sendMessage(jid, {
+		list: { title: opts.header || undefined, body: opts.body || ' ', footer: opts.footer || undefined, buttonText: opts.title || 'Open', sections: listOf(sections) },
+	}, { quoted })
+
+	// A list cannot carry a picture, so the picture goes first and the list follows.
 	Esteams.sendListImage = async (jid, sections, quoted, opts = {}) => {
-      var image = await prepareWAMessageMedia({
-         image: {
-            url: opts && opts.image ? opts.image : ''
-         }
-      }, {
-         upload: Esteams.waUploadToServer
-      })
-      let message = generateWAMessageFromContent(jid, {
-         viewOnceMessage: {
-            message: {
-               interactiveMessage: {
-                  header: {
-                     title: opts && opts.header ? opts.header : '',
-                     hasMediaAttachment: true,
-                     imageMessage: image.imageMessage
-                  },
-                  body: {
-                     text: opts && opts.body ? opts.body : ''
-                  },
-                  nativeFlowMessage: {
-                     buttons: [{
-                        name: 'single_select',
-                        buttonParamsJson: JSON.stringify({
-                           title: opts && opts.title ? opts.title : '',
-                           sections: sections
-                        })
-                     }],
-                     messageParamsJson: ''
-                  }
-               }
-            }
-         }
-      }, {
-         quoted
-      })
-      Esteams.relayMessage(jid, message["message"], {
-         messageId: message.key.id
-      })
-   }
-
-	Esteams.sendButtonMsg = async (jid, body = '', footer = '', title = '', media, buttons = [], quoted, options = {}) => {
-		const msg = await generateWAMessageFromContent(jid, {
-			viewOnceMessage: {
-				message: {
-					messageContextInfo: {
-						deviceListMetadata: {},
-						deviceListMetadataVersion: 2,
-					},
-					interactiveMessage: proto.Message.InteractiveMessage.create({
-						body: proto.Message.InteractiveMessage.Body.create({ text: body }),
-						footer: proto.Message.InteractiveMessage.Footer.create({ text: footer }),
-						header: proto.Message.InteractiveMessage.Header.fromObject({
-							title,
-							hasMediaAttachment: !!media,
-							...(media ? await generateWAMessageContent({
-								[media.type]: media.url ? { url: media.url } : media.data
-							}, {
-								upload: Esteams.waUploadToServer
-							}) : {})
-						}),
-						nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
-							buttons: buttons.map(a => {
-								return {
-									name: a.name,
-									buttonParamsJson: JSON.stringify(a.buttonParamsJson ? (typeof a.buttonParamsJson === 'string' ? JSON.parse(a.buttonParamsJson) : a.buttonParamsJson) : '')
-								}
-							})
-						}),
-						contextInfo: {
-							forwardingScore: 10,
-							isForwarded: true,
-							forwardedNewsletterMessageInfo: {
-								newsletterJid: global.channelJid || '120363313305181359@newsletter',
-								serverMessageId: null,
-								newsletterName: ownername
-							},
-							mentionedJid: options.mentions || [],
-							...options.contextInfo,
-							...(quoted ? {
-								stanzaId: quoted.key.id,
-								remoteJid: quoted.key.remoteJid,
-								participant: quoted.key.participant || quoted.key.remoteJid,
-								fromMe: quoted.key.fromMe,
-								quotedMessage: quoted.message
-							} : {})
-						}
-					})
-				}
-			}
-		}, {});
-		await Esteams.relayMessage(msg.key.remoteJid, msg.message, { messageId: msg.key.id });
+		if (opts.image) await Esteams.sendMessage(jid, { image: { url: opts.image } }, { quoted })
+		return Esteams.sendList(jid, sections, quoted, opts)
 	}
 
-	Esteams.sendCarouselMsg = async (jid, body = '', footer = '', cards = [], options = {}) => {
-		async function getImageMsg(url) {
-			const { imageMessage } = await generateWAMessageContent({ image: { url } }, { upload: Esteams.waUploadToServer });
-			return imageMessage;
-		}
-		const cardPromises = cards.map(async (a) => {
-			const imageMessage = await getImageMsg(a.url);
-			return {
-				header: {
-					imageMessage: imageMessage,
-					hasMediaAttachment: true
-				},
-				body: { text: a.body },
-				footer: { text: a.footer },
-				nativeFlowMessage: {
-					buttons: a.buttons.map(b => ({
-						name: b.name,
-						buttonParamsJson: JSON.stringify(b.buttonParamsJson ? JSON.parse(b.buttonParamsJson) : '')
-					}))
-				}
-			};
-		});
+	Esteams.sendButtonMsg = async (jid, body = '', footer = '', title = '', media, buttons = [], quoted, options = {}) =>
+		sendFlow(jid, buttons, quoted, {
+			body, footer, mentions: options.mentions, contextInfo: options.contextInfo,
+			header: media ? { [media.type]: media.url ? { url: media.url } : media.data } : title ? { title } : undefined,
+		})
 
-		const cardResults = await Promise.all(cardPromises);
-		const msg = await generateWAMessageFromContent(jid, {
-			viewOnceMessage: {
-				message: {
-					messageContextInfo: {
-						deviceListMetadata: {},
-						deviceListMetadataVersion: 2
-					},
-					interactiveMessage: proto.Message.InteractiveMessage.create({
-						body: proto.Message.InteractiveMessage.Body.create({ text: body }),
-						footer: proto.Message.InteractiveMessage.Footer.create({ text: footer }),
-						carouselMessage: proto.Message.InteractiveMessage.CarouselMessage.create({
-							cards: cardResults,
-							messageVersion: 1
-						})
-					})
-				}
-			}
-		}, {});
-		await Esteams.relayMessage(msg.key.remoteJid, msg.message, { messageId: msg.key.id });
-	}
+	Esteams.sendCarouselMsg = async (jid, body = '', footer = '', cards = [], options = {}) => Esteams.sendMessage(jid, {
+		interactive: {
+			body: body || ' ', footer: footer || undefined,
+			carousel: { cards: cards.map((c) => ({ header: { image: { url: c.url } }, body: c.body, footer: c.footer, buttons: flowButtons(c.buttons) })) },
+		},
+	}, options)
 
 	return Esteams
 }

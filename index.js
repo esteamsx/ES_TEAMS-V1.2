@@ -1,4 +1,4 @@
-require("./settings"), process.on("unhandledRejection", (_0x4d123d) => {
+require("./lib/quietSignalLogs").quietSignalLogs(), require("./settings"), process.on("unhandledRejection", (_0x4d123d) => {
   console.error("Unhandled promise rejection (bot keeps running):", _0x4d123d);
 }), process.on("uncaughtException", (_0x3340ac) => {
   console.error("Uncaught exception (bot keeps running):", _0x3340ac);
@@ -316,8 +316,9 @@ async function startXliconBot() {
     if (cached) return cached;
     const _0x3d530d = jidNormalizedUser(_0x47ee4a.remoteJid), _0x1440bf = await store.loadMessage(_0x3d530d, _0x47ee4a.id);
     return _0x1440bf?.message || void 0;
-  }, msgRetryCounterCache: retryCache, defaultQueryTimeoutMs: void 0 });
+  }, msgRetryCounterCache: retryCache, defaultQueryTimeoutMs: 60e3 });
   sock.__viewOnceMessageStore = messageCache;
+
   currentSock = sock, patchSendMessage(sock), store.bind(sock.ev);
   return store.bind(sock.ev), await Solving(sock, store), sock.ev.on("creds.update", saveCreds), sock.ev.on("connection.update", async (update) => {
     if (sock !== currentSock) return;
