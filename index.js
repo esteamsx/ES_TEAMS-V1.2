@@ -318,7 +318,7 @@ async function startXliconBot() {
     return _0x1440bf?.message || void 0;
   }, msgRetryCounterCache: retryCache, defaultQueryTimeoutMs: 60e3 });
   sock.__viewOnceMessageStore = messageCache;
-
+  sock.public = true; // answer everyone until the saved setting is read on connect
   currentSock = sock, patchSendMessage(sock), store.bind(sock.ev);
   return store.bind(sock.ev), await Solving(sock, store), sock.ev.on("creds.update", saveCreds), sock.ev.on("connection.update", async (update) => {
     if (sock !== currentSock) return;

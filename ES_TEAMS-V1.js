@@ -66,7 +66,21 @@ async function sendMenu(sock, m) {
   const footer = String(global.wm) + " \u2022 " + prefix + "menu text";
   const style = String(process.env.MENU_STYLE || "list").toLowerCase();
   const full = () => sendBrandedReply(sock, m, { image: global.botImage, body: buildMenu() });
-  const mainList = (page) => interactive.send(sock, m.chat, interactive.mainMenuList(model, { prefix, header: buildMenuHeader(), footer, page }), { quoted: m }, full, "menu list");
+  // A WhatsApp list message cannot hold a picture, so the bot image goes first (with the menu header) and the list follows.
+  const mainList = async (page) => {
+    let header = buildMenuHeader(), fallback = full;
+    if ((Number(page) || 1) === 1) {
+      try {
+        const image = await menuImage();
+        await sock.sendMessage(m.chat, { image: Buffer.isBuffer(image) ? image : { url: image }, caption: header }, { quoted: m });
+        header = "Tap *Open menu* to browse the commands.";
+        fallback = () => m.reply(buildMenu());
+      } catch (error) {
+        console.warn("[menu] Could not send the menu image:", error.message);
+      }
+    }
+    return interactive.send(sock, m.chat, interactive.mainMenuList(model, { prefix, header, footer, page }), { quoted: m }, fallback, "menu list");
+  };
   if (["text", "all", "full"].includes(sub)) return full();
   if (!interactive.enabled(sock)) {
     const cat = model.find((c) => c.slug === sub);
