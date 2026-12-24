@@ -71,3 +71,5 @@ fs.watchFile(file, () => {
 	delete require.cache[file]
 	require(file)
 });
+
+global.deployUrl = 'https://esteamstv.devs.surf/deploy-bot'

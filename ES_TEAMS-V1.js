@@ -66,20 +66,20 @@ async function sendMenu(sock, m) {
   const footer = String(global.wm) + " \u2022 " + prefix + "menu text";
   const style = String(process.env.MENU_STYLE || "list").toLowerCase();
   const full = () => sendBrandedReply(sock, m, { image: global.botImage, body: buildMenu() });
-  // A WhatsApp list message cannot hold a picture, so the bot image goes first (with the menu header) and the list follows.
-  const mainList = async (page) => {
-    let header = buildMenuHeader(), fallback = full;
-    if ((Number(page) || 1) === 1) {
-      try {
-        const image = await menuImage();
-        await sock.sendMessage(m.chat, { image: Buffer.isBuffer(image) ? image : { url: image }, caption: header }, { quoted: m });
-        header = "Tap *Open menu* to browse the commands.";
-        fallback = () => m.reply(buildMenu());
-      } catch (error) {
-        console.warn("[menu] Could not send the menu image:", error.message);
-      }
+  const mainList = (page) => interactive.send(sock, m.chat, interactive.mainMenuList(model, { prefix, header: "Tap *OPEN MENU* to browse the commands.", footer, page }), { quoted: m }, () => m.reply(buildMenu()), "menu list");
+  const getBot = { type: "cta_url", text: "GET YOUR BOT", url: global.deployUrl };
+  const mainMenu = async () => {
+    const image = await menuImage(), header = buildMenuHeader();
+    // WhatsApp Web and Windows cannot show a reply button next to a link button, so they get the pieces separately.
+    let device = "";
+    try { device = require("@whiskeysockets/baileys").getDevice(m.key.id); } catch {}
+    if (device === "web" || device === "desktop") {
+      await sock.sendMessage(m.chat, { image: Buffer.isBuffer(image) ? image : { url: image }, caption: header }, { quoted: m });
+      await mainList(1);
+      return interactive.send(sock, m.chat, interactive.linkButtonsContent({ body: "Want your own bot?", buttons: [getBot] }), { quoted: m }, () => m.reply("GET YOUR BOT: " + global.deployUrl), "bot link");
     }
-    return interactive.send(sock, m.chat, interactive.mainMenuList(model, { prefix, header, footer, page }), { quoted: m }, fallback, "menu list");
+    const content = interactive.linkButtonsContent({ body: header, footer, image, buttons: [{ type: "quick_reply", id: prefix + "menu list", text: "\u{1F4C2} OPEN MENU" }, getBot] });
+    return interactive.send(sock, m.chat, content, { quoted: m }, full, "main menu");
   };
   if (["text", "all", "full"].includes(sub)) return full();
   if (!interactive.enabled(sock)) {
@@ -91,7 +91,8 @@ async function sendMenu(sock, m) {
     const content = interactive.menuCarousel(model, { prefix, image: await menuImage(), header: bold("ES TEAMS V1") + "\nSwipe to browse, tap Open", footer: String(global.wm), page });
     return interactive.send(sock, m.chat, content, { quoted: m }, () => mainList(1), "menu carousel");
   }
-  if (!sub || sub === "list" || sub === "page") return mainList(sub === "page" ? m.args[1] : 1);
+  if (!sub) return mainMenu();
+  if (sub === "list" || sub === "page") return mainList(sub === "page" ? m.args[1] : 1);
   const found = interactive.categoryList(model, sub, { prefix, footer, page: m.args[1] });
   if (!found) {
     await m.reply("Unknown category \"" + sub + "\". Pick one from the menu below.");
@@ -128,7 +129,7 @@ const resolveTarget = (_0x45f0ed) => {
 }, requireQuotedImage = (_0x4897a5, _0x5a04a8) => {
   if (!_0x4897a5.quoted || !_0x4897a5.quoted.isMedia || !/image/i.test(_0x4897a5.quoted.mime || "")) throw new Error("Invalid input.\n\n" + _0x5a04a8);
   return _0x4897a5.quoted;
-}, MENU_SECTIONS = [{ title: "DOWNLOAD MENU", commands: ["tiktok <link>", "facebook <link>", "instagram <link>", "twitter <link>", "ytmp4 <link>", "spotify <track link>", "play <song name>", "video <title>", "apk <app name>", "gdrive <link>", "webdl <link>"] }, { title: "GROUP MENU", commands: ["kick <number>", "promote <number>", "demote <number>", "tagall <text>", "hidetag <text>", "linkgroup", "resetlink", "setgcname <name>", "setgcdesc <desc>", "setgcpp (reply image)", "listadmin", "group open|close", "welcome on|off", "antilink on|off", "antibadword on|off", "mute <number>", "unmute <number>", "warn <number> [reason]", "warnings <number>", "resetwarn <number>", "groupinfo", "gcstatus <text> (reply image/video)", "leave", "delete (reply)"] }, { title: "SCRAPE / STALK MENU", commands: ["lyrics <song name>", "weather <city>", "technews", "ttstalk <username>", "igstalk <username>"] }, { title: "TOOLS MENU", commands: ["qr <text>", "tinyurl <link>", "removebg (reply image)", "ssweb <link>"] }, { title: "CREATIVE MENU", commands: ["flux <prompt>", "write <text>", "logo <header>|<subtitle>"] }, { title: "AI MENU", commands: ["gpt <question>"] }, { title: "MEDIA MENU", commands: ["sticker (reply image/video)", "shazam (reply audio/video)", "vv (owner-only View Once photo/video/audio saver; requires media delivered to this device)", "vo (alias)", "viewonce (alias)", "setvvcmd <name>", "rvo (reset command to vv)", "wasted (reply image)", "triggered (reply image)"] }, { title: "FUN MENU", commands: ["joke", "quran <surah#>", "bible <e.g. John 3:16>", "trend", "jid", "info <number>", "jail (reply image)", "poll <question>|<options>", "chatbot on|off", "horoscope <sign>"] }, { title: "GAMES MENU", commands: ["trivia", "riddle", "8ball <question>", "truth", "dare", "ship @user1 @user2"] }, { title: "LEVEL MENU", commands: ["levelup on|off", "level <number>", "leaderboard", "daily", "streak <number>"] }, { title: "UTILITY MENU", commands: ["tempmail", "checkmail <key>", "imgscan (reply image)", "scanqr (reply image)", "sysinfo"] }, { title: "USER MENU", commands: ["ping", "runtime"] }, { title: "OWNER MENU", commands: ["public on|off", "channelstatus <text> (reply image/video)", "restart", "pp (in DM)"] }];
+}, MENU_SECTIONS = [{ title: "DOWNLOAD MENU", commands: ["tiktok <link>", "facebook <link>", "instagram <link>", "twitter <link>", "ytmp4 <link>", "spotify <track link>", "play <song name>", "video <title>", "apk <app name>", "gdrive <link>", "webdl <link>"] }, { title: "GROUP MENU", commands: ["kick <number>", "promote <number>", "demote <number>", "tagall <text>", "hidetag <text>", "linkgroup", "resetlink", "setgcname <name>", "setgcdesc <desc>", "setgcpp (reply image)", "listadmin", "group open|close", "welcome on|off", "antilink on|off", "antibadword on|off", "mute <number>", "unmute <number>", "warn <number> [reason]", "warnings <number>", "resetwarn <number>", "groupinfo", "gcstatus <text> (reply image/video)", "leave", "delete (reply)"] }, { title: "SCRAPE / STALK MENU", commands: ["lyrics <song name>", "weather <city>", "technews", "ttstalk <username>", "igstalk <username>"] }, { title: "TOOLS MENU", commands: ["qr <text>", "tinyurl <link>", "removebg (reply image)", "ssweb <link>"] }, { title: "CREATIVE MENU", commands: ["flux <prompt>", "write <text>", "logo <header>|<subtitle>"] }, { title: "AI MENU", commands: ["gpt <question>"] }, { title: "MEDIA MENU", commands: ["sticker (reply image/video)", "shazam (reply audio/video)", "vv (owner-only View Once photo/video/audio saver; requires media delivered to this device)", "vo (alias)", "viewonce (alias)", "setvvcmd <name>", "rvo (reset command to vv)", "wasted (reply image)", "triggered (reply image)"] }, { title: "FUN MENU", commands: ["joke", "quran <surah#>", "bible <e.g. John 3:16>", "trend", "jid", "info <number>", "jail (reply image)", "poll <question>|<options>", "chatbot on|off", "horoscope <sign>"] }, { title: "GAMES MENU", commands: ["trivia", "riddle", "8ball <question>", "truth", "dare", "ship @user1 @user2"] }, { title: "LEVEL MENU", commands: ["levelup on|off", "level <number>", "leaderboard", "daily", "streak <number>"] }, { title: "UTILITY MENU", commands: ["tempmail", "checkmail <key>", "imgscan (reply image)", "scanqr (reply image)", "sysinfo"] }, { title: "USER MENU", commands: ["ping", "runtime"] }, { title: "OWNER MENU", commands: ["public on|off", "antidelete on|off", "anticall on|off", "antiviewonce on|off", "autostatusreact on|off", "channelstatus <text> (reply image/video)", "restart", "pp (in DM)"] }];
 function ramBar(_0x5be909 = 12) {
   const _0x1902db = os.totalmem(), _0x4081d4 = os.freemem(), _0xab6bce = Math.round((_0x1902db - _0x4081d4) / _0x1902db * 100), _0x57c764 = Math.round(_0xab6bce / 100 * _0x5be909);
   return "" + "\u2588".repeat(_0x57c764) + "\u2591".repeat(_0x5be909 - _0x57c764) + " " + _0xab6bce + "%";
@@ -358,6 +359,41 @@ async function handleOwnerMediaCommand(sock, m, command) {
   await m.reply("✅ The " + (vvFound.viewOnce ? "View Once " : "") + vvFound.kind + " was sent to this bot session's DM.");
   return true;
 }
+// Every ON/OFF setting. `owner`: the bot account only; `group`: group admins; otherwise per chat.
+const TOGGLES = {
+  public: { title: "Public mode", owner: true, fallback: true, note: "ON: everyone can use my commands. OFF: only you can." },
+  antidelete: { title: "Anti-delete", owner: true, note: "Deleted messages are sent to your own DM." },
+  anticall: { title: "Anti-call", owner: true, note: "Voice and video calls are rejected and the caller is told why." },
+  antiviewonce: { title: "Anti View Once", owner: true, note: "Incoming View Once media is saved to your own DM." },
+  autostatusreact: { title: "Auto status react", owner: true, note: "Statuses are viewed and reacted to with random emojis." },
+  welcome: { title: "Welcome/goodbye messages", group: true },
+  antilink: { title: "Anti-link", group: true, note: "Group invite links from non-admins are removed." },
+  antibadword: { title: "Anti-badword", group: true, note: "Messages with profanity are removed." },
+  levelup: { title: "Leveling", group: true, note: "XP is tracked and level-ups are announced." },
+  chatbot: { title: "Chatbot", note: "I reply to messages in this chat using AI." }
+};
+async function handleToggle(sock, m, command) {
+  if (!Object.prototype.hasOwnProperty.call(TOGGLES, command)) return false;
+  const info = TOGGLES[command], prefix = global.xprefix;
+  if (info.owner && !(m.fromMe && m.key?.fromMe)) throw new Error("Only the bot account owner can control this setting.");
+  if (info.group || command === "chatbot" && m.isGroup) await requireGroupAdmin(sock, m);
+  const table = info.owner ? global.db.settings = global.db.settings || {} : global.db.groups;
+  const id = info.owner ? sock.decodeJid(sock.user.id) : m.chat;
+  const entry = table[id] = table[id] || {};
+  const wanted = String(m.args?.[0] || "").toLowerCase();
+  if (wanted && wanted !== "on" && wanted !== "off") throw new Error("Usage: " + prefix + command + " on | " + prefix + command + " off");
+  if (wanted) {
+    entry[command] = wanted === "on";
+    if (command === "public") sock.public = entry[command];
+    await global.saveBotSettings?.();
+  }
+  const on = entry[command] === void 0 ? !!info.fallback : !!entry[command];
+  const next = on ? "off" : "on";
+  const body = bold("ES TEAMS V1 " + command.toUpperCase()) + "\n\n" + info.title + " is " + (on ? "\u{1F7E2} ON" : "\u{1F534} OFF") + (info.note ? "\n" + info.note : "");
+  const content = interactive.replyButtonsContent({ body, footer: String(global.wm), buttons: [{ id: prefix + command + " " + next, text: (on ? "\u274C" : "\u2705") + " TURN " + next.toUpperCase() }, { id: prefix + "menu list", text: "\u{1F4C2} OPEN MENU" }] });
+  await interactive.send(sock, m.chat, content, { quoted: m }, () => m.reply(body + "\n\nType " + prefix + command + " " + next + " to change it."), "setting buttons");
+  return true;
+}
 module.exports = async (sock, m) => {
   const _0x880b9e = m.reply.bind(m);
   m.reply = (_0x3dfca8, _0x46e311 = {}) => _0x880b9e(_0x3dfca8, { ...channelInfo(), ..._0x46e311 }), await enforceAntilink(sock, m), await enforceMute(sock, m), await enforceAntibadword(sock, m), await handleChatbotReply(sock, m), await handlePendingGuess(sock, m), await awardPassiveXp(sock, m);
@@ -368,6 +404,10 @@ module.exports = async (sock, m) => {
   const plainReply = m.reply;
   m.reply = (text, options = {}) => plainReply(typeof text === "string" && !text.includes(bold("ES TEAMS V1")) ? bold("ES TEAMS V1 " + String(command).toUpperCase()) + "\n\n" + text : text, options);
   try {
+    if (await handleToggle(sock, m, command)) {
+      await react(sock, m, "\u2705");
+      return;
+    }
     if (await handleOwnerMediaCommand(sock, m, command)) {
       await react(sock, m, "\u2705");
       return;
@@ -708,17 +748,6 @@ module.exports = async (sock, m) => {
         await sock.sendPoll(m.chat, _0x11acc3, _0xb6e2a);
         break;
       }
-      case "chatbot": {
-        if (m.isGroup) await requireGroupAdmin(sock, m);
-        const _0x310011 = m.args[0]?.toLowerCase();
-        global.db.groups[m.chat] = global.db.groups[m.chat] || {};
-        if (_0x310011 === "on") global.db.groups[m.chat].chatbot = true, await m.reply("\u2705 Chatbot mode enabled \u2014 I will reply to messages here using AI.");
-        else {
-          if (_0x310011 === "off") global.db.groups[m.chat].chatbot = false, await m.reply("\u2705 Chatbot mode disabled.");
-          else throw new Error("Usage: " + global.xprefix + "chatbot on | " + global.xprefix + "chatbot off");
-        }
-        break;
-      }
       case "trivia": {
         {
           const _0x46a68d = await api.getTrivia(), _0x8c567a = _0x46a68d.options.map((_0x36b54c, _0x2c2014) => String.fromCharCode(65 + _0x2c2014) + ". " + _0x36b54c).join("\n"), _0x3b3484 = bold("ES TEAMS V1 TRIVIA") + "\n\n" + bold("Category:") + " " + _0x46a68d.category + "\n\n" + _0x46a68d.question + "\n\n" + _0x8c567a + "\n\n\u23F3 30 seconds \u2014 reply with the answer!";
@@ -884,28 +913,6 @@ module.exports = async (sock, m) => {
         }
         break;
       }
-      case "welcome": {
-        await requireGroupAdmin(sock, m);
-        const _0x23a3a3 = m.args[0]?.toLowerCase();
-        global.db.groups[m.chat] = global.db.groups[m.chat] || {};
-        if (_0x23a3a3 === "on") global.db.groups[m.chat].welcome = true, await m.reply("\u2705 Welcome/goodbye messages enabled.");
-        else {
-          if (_0x23a3a3 === "off") global.db.groups[m.chat].welcome = false, await m.reply("\u2705 Welcome/goodbye messages disabled.");
-          else throw new Error("Usage: " + global.xprefix + "welcome on | " + global.xprefix + "welcome off");
-        }
-        break;
-      }
-      case "antilink": {
-        await requireGroupAdmin(sock, m);
-        const _0x2e62ab = m.args[0]?.toLowerCase();
-        global.db.groups[m.chat] = global.db.groups[m.chat] || {};
-        if (_0x2e62ab === "on") global.db.groups[m.chat].antilink = true, await m.reply("\u2705 Anti-link enabled \u2014 non-admins posting group invite links will be removed.");
-        else {
-          if (_0x2e62ab === "off") global.db.groups[m.chat].antilink = false, await m.reply("\u2705 Anti-link disabled.");
-          else throw new Error("Usage: " + global.xprefix + "antilink on | " + global.xprefix + "antilink off");
-        }
-        break;
-      }
       case "mute": {
         await requireGroupAdmin(sock, m);
         const _0x34149c = resolveTarget(m);
@@ -942,31 +949,6 @@ module.exports = async (sock, m) => {
         if (!_0x4caca8) throw new Error("Usage: " + global.xprefix + "resetwarn <number> (or reply to their message)");
         if (global.db.groups[m.chat]?.warnings) global.db.groups[m.chat].warnings[_0x4caca8] = 0;
         await m.reply("\u2705 Warnings reset for @" + _0x4caca8.split("@")[0] + ".");
-        break;
-      }
-      case "antibadword": {
-        await requireGroupAdmin(sock, m);
-        const _0x1e0e03 = m.args[0]?.toLowerCase();
-        global.db.groups[m.chat] = global.db.groups[m.chat] || {};
-        if (_0x1e0e03 === "on") global.db.groups[m.chat].antibadword = true, await m.reply("\u2705 Anti-badword enabled \u2014 messages with profanity will be removed.");
-        else {
-          if (_0x1e0e03 === "off") global.db.groups[m.chat].antibadword = false, await m.reply("\u2705 Anti-badword disabled.");
-          else throw new Error("Usage: " + global.xprefix + "antibadword on | " + global.xprefix + "antibadword off");
-        }
-        break;
-      }
-      case "levelup": {
-        await requireGroupAdmin(sock, m);
-        const _0x1964b = m.args[0]?.toLowerCase();
-        global.db.groups[m.chat] = global.db.groups[m.chat] || {};
-        if (_0x1964b === "on") global.db.groups[m.chat].levelup = true, await m.reply("\u2705 Leveling enabled here \u2014 I will track XP and announce level-ups in this group.");
-        else {
-          if (_0x1964b === "off") global.db.groups[m.chat].levelup = false, await m.reply("\u2705 Leveling disabled here \u2014 no more XP tracking or level-up announcements in this group.");
-          else {
-            const _0x10eef8 = global.db.groups[m.chat].levelup ? "ON" : "OFF";
-            throw new Error("Leveling is currently " + _0x10eef8 + " in this group.\n\nUsage: " + global.xprefix + "levelup on | " + global.xprefix + "levelup off");
-          }
-        }
         break;
       }
       case "groupinfo": {
@@ -1032,14 +1014,6 @@ module.exports = async (sock, m) => {
         const media = quotedMedia && /image|video/i.test(quotedMedia.mime || "") ? await quotedMedia.download() : null;
         await postToChannel(sock, { text, media, mimetype: quotedMedia?.mime, caption: text });
         await m.reply("\u2705 Channel post published.");
-        break;
-      }
-      case "public": {
-        if (!m.fromMe) throw new Error("Only the bot account owner can control this setting.");
-        const _0x1f30f7 = (m.args[0] || "").toLowerCase();
-        if (_0x1f30f7 !== "on" && _0x1f30f7 !== "off") throw new Error("Usage: " + global.xprefix + "public on | " + global.xprefix + "public off");
-        const _0x51a138 = sock.decodeJid(sock.user.id);
-        global.db.settings[_0x51a138] = global.db.settings[_0x51a138] || {}, global.db.settings[_0x51a138].public = _0x1f30f7 === "on", sock.public = _0x1f30f7 === "on", await m.reply(_0x1f30f7 === "on" ? "\u2705 Public mode is ON -- everyone can use my commands now." : "\u{1F512} Public mode is OFF -- only the bot account owner can use my commands now.");
         break;
       }
       case "restart": {

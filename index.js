@@ -48,7 +48,7 @@ const pairingCode = !!phoneNumber || process.argv.includes("--pairing-code"), us
 let owner = JSON.parse(fs.readFileSync("./src/owner.json"));
 global.api = (_0x42d044, _0x6b2dc5 = "/", _0x1ed3ab = {}, _0x317be4) => (_0x42d044 in global.APIs ? global.APIs[_0x42d044] : _0x42d044) + _0x6b2dc5 + (_0x1ed3ab || _0x317be4 ? "?" + new URLSearchParams(Object.entries({ ..._0x1ed3ab, ..._0x317be4 ? { [_0x317be4]: global.APIKeys[_0x42d044 in global.APIs ? global.APIs[_0x42d044] : _0x42d044] } : {} })) : "");
 const DataBase = require("./src/database"), database = new DataBase();
-(async () => {
+const dbReady = (async () => {
   const _0x4f23c3 = await database.read();
   _0x4f23c3 && Object.keys(_0x4f23c3).length === 0 ? (global.db = { sticker: {}, users: {}, groups: {}, database: {}, settings: {}, others: {}, ..._0x4f23c3 || {} }, await database.write(global.db)) : global.db = _0x4f23c3, setInterval((async () => {
     if (global.db) await database.write(global.db);
@@ -56,6 +56,9 @@ const DataBase = require("./src/database"), database = new DataBase();
 })();
 const { GroupUpdate, GroupParticipantsUpdate, MessagesUpsert, Solving } = require("./src/message"), { imageToWebp, videoToWebp, writeExifImg, writeExifVid } = require("./lib/exif"), { isUrl, generateMessageTag, getBuffer, getSizeMedia, fetchJson, await: awaitFn, sleep } = require("./lib/function");
 const { rememberWAMessage, getStoredWAMessage } = require("./lib/viewOnceMessageStore");
+const automation = require("./lib/automation"), botSettings = require("./lib/botSettings");
+global.saveBotSettings = () => botSettings.save();
+setInterval(() => botSettings.save(), 20e3).unref();
 console.log(chalk.cyan(figlet.textSync("ES TEAMS", { font: "DOS Rebel", horizontalLayout: "default", vertivalLayout: "default", width: 60, whitespaceBreak: false }))), console.log(chalk.white.bold(chalk.gray.bold("\u{1F4C3}  Information :") + "\n\u2709\uFE0F  Script Name : ES TEAMS V1\n\u2709\uFE0F  Author : ES TEAMS\n\u2709\uFE0F  Gmail : examsolutionteam@gmail.com\n\u2709\uFE0F  Instagram : not available\n\n" + chalk.green.bold("Powered By ES TEAMS V1") + "\n"));
 const envFlag = (name, fallback) => {
   const value = process.env[name];
@@ -308,6 +311,8 @@ async function startXliconBot() {
   await flushAuth();
   const waVersion = resolveWaVersion(), authKey = SESSION_KEY, authBundle = MONGO_AUTH_URI ? await useMongoAuthState(MONGO_AUTH_URI, authKey) : await useMultiFileAuthState(SESSION_PATH), { state: authState, saveCreds } = authBundle, retryCache = new NodeCache(), phoneValid = !!phoneNumber && PhoneNumber("+" + phoneNumber).isValid(), usePairing = pairingCode && phoneValid;
   currentAuth = authBundle;
+  // Restore the saved ON/OFF choices before any message is handled.
+  if (MONGO_AUTH_URI) await dbReady.then(() => botSettings.load(authKey));
   const messageCache = getSessionMessageStore(authKey);
   const browser = getBrowserIdentity();
   pairingCode && !phoneValid && console.error(chalk.red('Invalid or missing PHONE_NUMBER ("' + phoneNumber + '"). Set the PHONE_NUMBER environment variable to YOUR WhatsApp number, digits only, with country code, no + or spaces (e.g. 2349037524605), then redeploy. Falling back to QR code login.'));
@@ -332,14 +337,8 @@ async function startXliconBot() {
       let _0x302b49 = sock.decodeJid(_0x201f71.id);
       if (store && store.contacts) store.contacts[_0x302b49] = { id: _0x302b49, name: _0x201f71.notify };
     }
-  }), sock.ev.on("call", async (_0x671ff0) => {
-    let _0x316db9 = await sock.decodeJid(sock.user.id), _0x1856dd = global.db.settings[_0x316db9].anticall;
-    if (_0x1856dd) for (let _0x35d648 of _0x671ff0) {
-      if (_0x35d648.status === "offer") {
-        let _0x7ee5da = await sock.sendMessage(_0x35d648.from, { text: "Currently, We Cannot Receive Calls " + (_0x35d648.isVideo ? "Video" : "Voice") + ".\nIf @" + _0x35d648.from.split("@")[0] + " Needs Help, Please Contact Owner :)", mentions: [_0x35d648.from] });
-        await sock.sendContact(_0x35d648.from, global.owner, _0x7ee5da), await sock.rejectCall(_0x35d648.id, _0x35d648.from);
-      }
-    }
+  }), sock.ev.on("call", async (calls) => {
+    if (sock === currentSock) await automation.handleCalls(sock, calls);
   }), sock.ev.on("groups.update", async (_0x1cc000) => {
     await GroupUpdate(sock, _0x1cc000, store);
   }), sock.ev.on("group-participants.update", async (_0x106152) => {
@@ -358,6 +357,7 @@ async function startXliconBot() {
         }, 1e3 + Math.floor(Math.random() * 4e3));
       }
     }
+    automation.handleUpsert(sock, upsert).catch((error) => console.warn("[automation]", error.message));
     await MessagesUpsert(sock, upsert, store);
   }), sock;
 }
@@ -385,6 +385,7 @@ async function shutdown(signal) {
     retireSocket(currentSock);
   } catch {
   }
+  await botSettings.save();
   await flushAuth(8e3);
   process.exit(0);
 }
