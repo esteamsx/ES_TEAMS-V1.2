@@ -22,7 +22,7 @@ async function GroupUpdate(Esteams, update) {
 				try {
 					profile = await Esteams.profilePictureUrl(n.id, 'image');
 				} catch {
-					profile = 'https://i.ibb.co/qCTXK9p/ES-TEAMS-V1.jpg';
+					profile = 'https://i.ibb.co/chkBnGBB/file-000000000bec81f4aa0d31b2eefb98c0.png';
 				}
 				if (n.announce) {
 					await Esteams.sendMessage(n.id, {
@@ -112,7 +112,7 @@ async function GroupParticipantsUpdate(Esteams, { id, participants, action }) {
 				try {
 					profile = await Esteams.profilePictureUrl(n, 'image');
 				} catch {
-					profile = 'https://i.ibb.co/qCTXK9p/ES-TEAMS-V1.jpg';
+					profile = 'https://i.ibb.co/chkBnGBB/file-000000000bec81f4aa0d31b2eefb98c0.png';
 				}
 				XliconWlcm = await getBuffer(profile)
                 XliconLft = await getBuffer(profile)

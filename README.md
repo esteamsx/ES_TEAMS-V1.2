@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://i.ibb.co/qCTXK9p/ES-TEAMS-V1.jpg" width="136" alt="ES TEAMS V1 logo" />
+  <img src="https://i.ibb.co/chkBnGBB/file-000000000bec81f4aa0d31b2eefb98c0.png" width="136" alt="ES TEAMS V1 logo" />
   <h1>ES TEAMS V1</h1>
   <p><strong>A multi-device WhatsApp bot built with Node.js and Baileys.</strong></p>
   <p>
