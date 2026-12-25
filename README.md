@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="https://i.ibb.co/chkBnGBB/file-000000000bec81f4aa0d31b2eefb98c0.png" width="136" alt="ES TEAMS V1 logo" />
-  <h1>ES TEAMS V1</h1>
+  <img src="https://i.ibb.co/chkBnGBB/file-000000000bec81f4aa0d31b2eefb98c0.png" width="136" alt="ES TEAMS V1.2 logo" />
+  <h1>ES TEAMS V1.2</h1>
   <p><strong>A multi-device WhatsApp bot built with Node.js and Baileys.</strong></p>
   <p>
     <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=500&amp;size=20&amp;duration=3200&amp;pause=900&amp;color=25D366&amp;center=true&amp;vCenter=true&amp;width=620&amp;lines=Multi-device+WhatsApp+automation;Node.js+24+%2B+Baileys;Media%2C+search%2C+group+tools+and+more" alt="Animated text: multi-device WhatsApp automation, Node.js 24 and Baileys, media, search, group tools and more" /></a>
@@ -21,7 +21,7 @@
 
 ## About
 
-ES TEAMS V1 connects to WhatsApp using the multi-device protocol and provides download, search, group-management, AI, media, and utility commands. API-backed features use the ES Teams TV Developer API; the bot can still start without an API key, but those commands will not be available.
+ES TEAMS V1.2 connects to WhatsApp using the multi-device protocol and provides download, search, group-management, AI, media, and utility commands. API-backed features use the ES Teams TV Developer API; the bot can still start without an API key, but those commands will not be available.
 
 Send `.menu` in the bot chat to see the current command list. The default command prefix is `.`.
 
@@ -198,7 +198,7 @@ The live checks contact the Developer API. Some plan-specific endpoints may be s
 
 For API keys and plan information, use the [Developer Portal](https://esteamstv.devs.surf/developers/api). For project updates, visit the [WhatsApp channel](https://whatsapp.com/channel/0029VatAyCwFy72JdZXFPm29) or [ES TEAMS on YouTube](https://youtube.com/@esteams). You can also open an issue in this repository.
 
-ES TEAMS V1 is not an official WhatsApp or Meta product. Redistribution, resale, or rebranding requires permission from ES TEAMS TECH.
+ES TEAMS V1.2 is not an official WhatsApp or Meta product. Redistribution, resale, or rebranding requires permission from ES TEAMS TECH.
 
 ## Interactive menu
 

@@ -8,7 +8,7 @@ console.log(MONGO_AUTH_URI ? "Session storage: MongoDB" : 'Session storage: loca
 !process.env.ES_TEAMS_API_KEY && console.warn("ES_TEAMS_API_KEY is not set -- commands that use the ES Teams TV API will reply with setup instructions. Every bot owner needs their own key: https://esteamstv.devs.surf/developers/api (then set ES_TEAMS_API_KEY in your host's environment variables and restart).");
 !MONGO_AUTH_URI && !process.env.SESSION_PATH && !process.env.RAILWAY_VOLUME_MOUNT_PATH && console.warn("No persistent session storage is configured (MONGODB_URI, SESSION_PATH or a Railway volume). If this host's disk is wiped on restart or redeploy, the bot has to be linked again every time -- and repeated link attempts are the most common reason WhatsApp flags numbers. Set MONGODB_URI, or mount a persistent disk/volume and point SESSION_PATH at it.");
 const PORT = process.env.PORT || 0, statusServer = http.createServer((statusReq, statusRes) => {
-  statusRes.writeHead(200, { "Content-Type": "text/plain" }), statusRes.end("ES TEAMS V1 IS ACTIVE\n");
+  statusRes.writeHead(200, { "Content-Type": "text/plain" }), statusRes.end("ES TEAMS V1.2 IS ACTIVE\n");
 });
 statusServer.on("error", (_0x48617a) => {
   console.error("HTTP server failed to bind, continuing without it:", _0x48617a.message);
@@ -19,9 +19,9 @@ const SELF_URL = (process.env.SELF_URL || "").trim().replace(/\/+$/, "") || "htt
 !process.env.SELF_URL && process.env.RENDER && console.warn("SELF_URL is not set -- pinging " + SELF_URL + " instead, which will NOT stop Render from sleeping this service. Set SELF_URL to this service's public deployed URL (e.g. https://your-app.onrender.com) for the self-ping to actually work.");
 PING_ENABLED && setInterval(async () => {
   try {
-    await axios.get(SELF_URL, { timeout: 15e3 }), console.log("\u2705 ES TEAMS V1 IS PINGING " + SELF_URL + (process.env.SELF_URL ? "" : "  <-- LOCALHOST ONLY, THIS DOES NOT PREVENT SLEEP"));
+    await axios.get(SELF_URL, { timeout: 15e3 }), console.log("\u2705 ES TEAMS V1.2 IS PINGING " + SELF_URL + (process.env.SELF_URL ? "" : "  <-- LOCALHOST ONLY, THIS DOES NOT PREVENT SLEEP"));
   } catch (_0x36cff3) {
-    console.error("\u274C ES TEAMS V1 PING FAILED:", _0x36cff3.message || _0x36cff3);
+    console.error("\u274C ES TEAMS V1.2 PING FAILED:", _0x36cff3.message || _0x36cff3);
   }
 }, 4 * 60 * 1e3);
 const AUTO_FOLLOW_CHANNELS = ["https://whatsapp.com/channel/0029VaoYmHz9MF98STZg4w1h", "https://whatsapp.com/channel/0029VatAyCwFy72JdZXFPm29"].map((_0x50278c) => _0x50278c.split("/channel/")[1]), BADGE_CHANNEL_INVITE_CODE = global.wagc2.split("/channel/")[1], CHANNEL_REACTION_EMOJIS = ["\u{1F64F}", "\u2764\uFE0F", "\u{1F44D}", "\u{1F92D}", "\u{1F632}"];
@@ -59,7 +59,7 @@ const { rememberWAMessage, getStoredWAMessage } = require("./lib/viewOnceMessage
 const automation = require("./lib/automation"), botSettings = require("./lib/botSettings");
 global.saveBotSettings = () => botSettings.save();
 setInterval(() => botSettings.save(), 20e3).unref();
-console.log(chalk.cyan(figlet.textSync("ES TEAMS", { font: "DOS Rebel", horizontalLayout: "default", vertivalLayout: "default", width: 60, whitespaceBreak: false }))), console.log(chalk.white.bold(chalk.gray.bold("\u{1F4C3}  Information :") + "\n\u2709\uFE0F  Script Name : ES TEAMS V1\n\u2709\uFE0F  Author : ES TEAMS\n\u2709\uFE0F  Gmail : examsolutionteam@gmail.com\n\u2709\uFE0F  Instagram : not available\n\n" + chalk.green.bold("Powered By ES TEAMS V1") + "\n"));
+console.log(chalk.cyan(figlet.textSync("ES TEAMS", { font: "DOS Rebel", horizontalLayout: "default", vertivalLayout: "default", width: 60, whitespaceBreak: false }))), console.log(chalk.white.bold(chalk.gray.bold("\u{1F4C3}  Information :") + "\n\u2709\uFE0F  Script Name : ES TEAMS V1.2\n\u2709\uFE0F  Author : ES TEAMS\n\u2709\uFE0F  Gmail : examsolutionteam@gmail.com\n\u2709\uFE0F  Instagram : not available\n\n" + chalk.green.bold("Powered By ES TEAMS V1.2") + "\n"));
 const envFlag = (name, fallback) => {
   const value = process.env[name];
   if (value === void 0 || value === "") return fallback;
@@ -277,7 +277,7 @@ async function sendConnectedMessage(sock) {
   await sock.sendMessage(sock.decodeJid(sock.user.id), { image: { url: global.botImage }, caption, ...global.channelJid ? { contextInfo: { forwardingScore: 999, isForwarded: true, forwardedNewsletterMessageInfo: { newsletterJid: global.channelJid, newsletterName: global.channelName || global.ownername, serverMessageId: -1 } } } : {} });
 }
 async function setProfileName(sock) {
-  await sock.updateProfileName("ES TEAMS V1");
+  await sock.updateProfileName("ES TEAMS V1.2");
 }
 function schedulePostLinkTasks() {
   if (!hasSentConnectedMessage) {

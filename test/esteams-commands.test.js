@@ -12,7 +12,7 @@ const sansBold = (text) => String(text).replace(/[A-Za-z0-9]/g, (ch) => {
 	if (code >= 97 && code <= 122) return String.fromCodePoint(code + 120205);
 	return String.fromCodePoint(code + 120764);
 });
-const header = (title) => sansBold(`ES TEAMS V1 ${title}`);
+const header = (title) => sansBold(`ES TEAMS V1.2 ${title}`);
 
 let mock;
 let handler;
@@ -138,7 +138,7 @@ const NEW_COMMANDS = [
 ];
 
 for (const [cmd, args, endpoint, params, title, mediaKind] of NEW_COMMANDS) {
-	test(`new command .${cmd} calls ${endpoint} and replies in the ES TEAMS V1 style`, async () => {
+	test(`new command .${cmd} calls ${endpoint} and replies in the ES TEAMS V1.2 style`, async () => {
 		const out = await run(cmd, args);
 		assert.ok(!logged.some((l) => /failed:/.test(l)), `command failed: ${logged.join(' | ').slice(0, 300)}`);
 		const call = out.reqs.find((r) => r.name === endpoint);
@@ -199,7 +199,7 @@ for (const [cmd, args, endpoint, title, mediaKind] of UPDATED) {
 		const out = await run(cmd, args);
 		assert.ok(!logged.some((l) => /failed:/.test(l)), `command failed: ${logged.join(' | ').slice(0, 300)}`);
 		assert.ok(out.reqs.some((r) => r.name === endpoint), `no request to ${endpoint}`);
-		assert.ok(out.all.includes('ES TEAMS V1'.replace(/./g, (c) => sansBold(c))) || out.all.includes(sansBold('ES TEAMS V1')), 'reply should carry the ES TEAMS V1 header');
+		assert.ok(out.all.includes('ES TEAMS V1.2'.replace(/./g, (c) => sansBold(c))) || out.all.includes(sansBold('ES TEAMS V1.2')), 'reply should carry the ES TEAMS V1.2 header');
 		if (title) assert.ok(out.all.includes(header(title)), `missing header ${title}`);
 		if (mediaKind) assert.ok(out.media.some((p) => p && (p[mediaKind] || p.mimetype)), `expected a ${mediaKind} message`);
 	});
@@ -282,7 +282,7 @@ test('commands that already have a header are not branded twice', async () => {
 	const out = await run('level', [], { isGroup: true });
 	const reply = out.sent.find((s) => s.method === 'm.reply');
 	const text = reply.args[0];
-	assert.equal(text.split(sansBold('ES TEAMS V1')).length - 1, 1, 'exactly one ES TEAMS V1 header');
+	assert.equal(text.split(sansBold('ES TEAMS V1.2')).length - 1, 1, 'exactly one ES TEAMS V1.2 header');
 	const kick = await run('warnings', ['2348012345678'], { isGroup: true });
-	for (const s of kick.sent.filter((x) => x.method === 'm.reply')) assert.ok(s.args[0].split(sansBold('ES TEAMS V1')).length - 1 <= 1);
+	for (const s of kick.sent.filter((x) => x.method === 'm.reply')) assert.ok(s.args[0].split(sansBold('ES TEAMS V1.2')).length - 1 <= 1);
 });

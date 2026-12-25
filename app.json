@@ -29,7 +29,7 @@
 			"required": false
 		},
 		"SET_PROFILE_NAME": {
-			"description": "Optional. Set to true to let the bot rename your WhatsApp profile to ES TEAMS V1 a few minutes after connecting. Off by default.",
+			"description": "Optional. Set to true to let the bot rename your WhatsApp profile to ES TEAMS V1.2 a few minutes after connecting. Off by default.",
 			"required": false
 		},
 		"AUTO_FOLLOW_CHANNELS": {

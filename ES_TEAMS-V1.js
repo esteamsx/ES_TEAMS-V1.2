@@ -88,7 +88,7 @@ async function sendMenu(sock, m) {
   }
   if (sub === "carousel" || (!sub && style === "carousel")) {
     const page = sub === "carousel" ? m.args[1] : 1;
-    const content = interactive.menuCarousel(model, { prefix, image: await menuImage(), header: bold("ES TEAMS V1") + "\nSwipe to browse, tap Open", footer: String(global.wm), page });
+    const content = interactive.menuCarousel(model, { prefix, image: await menuImage(), header: bold("ES TEAMS V1.2") + "\nSwipe to browse, tap Open", footer: String(global.wm), page });
     return interactive.send(sock, m.chat, content, { quoted: m }, () => mainList(1), "menu carousel");
   }
   if (!sub) return mainMenu();
@@ -140,7 +140,7 @@ function boxSection(_0x9e8928, _0x3a17bb) {
 }
 function buildMenuHeader() {
   const _0xef4ffa = moment().tz("Africa/Lagos"), _0x122891 = MENU_SECTIONS.reduce((_0x457127, _0x386e4e) => _0x457127 + _0x386e4e.commands.length, 0);
-  return ["\u256D\u2501\u2501\u2501\u2501\u2501\u2744\uFE0F\u3010 " + bold("ES TEAMS V1") + " \u3011\u2744\uFE0F\u2501\u2501\u2501\u2501\u2501\u256E", "\u2503 \u2741\uFE0F Owner : " + global.ownername, "\u2503 \u2741\uFE0F Date : " + _0xef4ffa.format("DD MMMM YYYY"), "\u2503 \u2741\uFE0F Time : " + _0xef4ffa.format("hh:mm:ss a"), "\u2503 \u2741\uFE0F Commands : " + _0x122891, "\u2503 \u2741\uFE0F Prefix : " + global.xprefix, "\u2503 \u2741\uFE0F Ram : " + ramBar(), "\u2570\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u256F"].join("\n");
+  return ["\u256D\u2501\u2501\u2744\uFE0F\u3010 " + bold("ES TEAMS V1.2") + " \u3011\u2744\uFE0F\u2501\u2501\u256E", "\u2503 \u2741\uFE0F Owner : " + global.ownername, "\u2503 \u2741\uFE0F Date : " + _0xef4ffa.format("DD MMMM YYYY"), "\u2503 \u2741\uFE0F Time : " + _0xef4ffa.format("hh:mm:ss a"), "\u2503 \u2741\uFE0F Commands : " + _0x122891, "\u2503 \u2741\uFE0F Prefix : " + global.xprefix, "\u2503 \u2741\uFE0F Ram : " + ramBar(), "\u2570\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u256F"].join("\n");
 }
 function buildMenu() {
   return buildMenuHeader() + "\n" + MENU_SECTIONS.map((_0x4ee3d2) => boxSection(_0x4ee3d2.title, _0x4ee3d2.commands)).join("\n");
@@ -157,7 +157,7 @@ async function enforceAntilink(_0x3dce19, _0x4c37b6) {
     {
       const _0x1f78cc = await getGroupMetadata(_0x3dce19, _0x4c37b6.chat), _0x8e9a81 = _0x1f78cc.participants.find((_0x5c361f) => _0x5c361f.id === _0x4c37b6.sender);
       if (_0x8e9a81?.admin) return;
-      await _0x3dce19.sendMessage(_0x4c37b6.chat, { delete: _0x4c37b6.key }), await _0x3dce19.groupParticipantsUpdate(_0x4c37b6.chat, [_0x4c37b6.sender], "remove"), await _0x3dce19.sendMessage(_0x4c37b6.chat, { text: bold("ES TEAMS V1 ANTILINK") + "\n\n\u{1F6AB} @" + _0x4c37b6.sender.split("@")[0] + " was removed for sending a group invite link.", mentions: [_0x4c37b6.sender], ...channelInfo() });
+      await _0x3dce19.sendMessage(_0x4c37b6.chat, { delete: _0x4c37b6.key }), await _0x3dce19.groupParticipantsUpdate(_0x4c37b6.chat, [_0x4c37b6.sender], "remove"), await _0x3dce19.sendMessage(_0x4c37b6.chat, { text: bold("ES TEAMS V1.2 ANTILINK") + "\n\n\u{1F6AB} @" + _0x4c37b6.sender.split("@")[0] + " was removed for sending a group invite link.", mentions: [_0x4c37b6.sender], ...channelInfo() });
     }
   } catch (_0x43159f) {
     console.error("Antilink enforcement failed:", _0x43159f.message || _0x43159f);
@@ -192,7 +192,7 @@ async function addXp(_0x52e181, _0x136d97, _0x1ef76f) {
   const _0x167ccb = levelFromXp(_0x11fe14.xp[_0x136d97]);
   if (_0x167ccb > _0x3b3fc8 && _0x11fe14.levelup) {
     try {
-      await _0x52e181.reply(bold("ES TEAMS V1 LEVEL UP") + "\n\n\u{1F389} @" + _0x136d97.split("@")[0] + " leveled up to " + bold("Level " + _0x167ccb) + "!");
+      await _0x52e181.reply(bold("ES TEAMS V1.2 LEVEL UP") + "\n\n\u{1F389} @" + _0x136d97.split("@")[0] + " leveled up to " + bold("Level " + _0x167ccb) + "!");
     } catch (_0x17323a) {
       console.error("Level-up announcement failed:", _0x17323a.message || _0x17323a);
     }
@@ -218,7 +218,7 @@ async function handlePendingGuess(_0x1b6837, _0x2aa95b) {
   pendingGuessGames.delete(_0x2aa95b.chat);
   try {
     {
-      await _0x2aa95b.reply(bold("ES TEAMS V1 GAME RESULT") + "\n\n\u{1F389} @" + _0x2aa95b.sender.split("@")[0] + ' got it right! The answer was "' + _0xdbb92e.answer + '".');
+      await _0x2aa95b.reply(bold("ES TEAMS V1.2 GAME RESULT") + "\n\n\u{1F389} @" + _0x2aa95b.sender.split("@")[0] + ' got it right! The answer was "' + _0xdbb92e.answer + '".');
       if (_0x2aa95b.isGroup) await addXp(_0x2aa95b, _0x2aa95b.sender, 25);
     }
   } catch (_0x25d6a7) {
@@ -242,7 +242,7 @@ async function enforceAntibadword(_0x33c4bf, _0x3df652) {
   try {
     const _0x2c70d0 = await getGroupMetadata(_0x33c4bf, _0x3df652.chat), _0x4c7eb9 = _0x2c70d0.participants.find((_0x3bb927) => _0x3bb927.id === _0x3df652.sender);
     if (_0x4c7eb9?.admin) return;
-    await _0x33c4bf.sendMessage(_0x3df652.chat, { delete: _0x3df652.key }), await _0x33c4bf.sendMessage(_0x3df652.chat, { text: bold("ES TEAMS V1 ANTIBADWORD") + "\n\n\u{1F92C} @" + _0x3df652.sender.split("@")[0] + ", please avoid profanity in this group.", mentions: [_0x3df652.sender], ...channelInfo() });
+    await _0x33c4bf.sendMessage(_0x3df652.chat, { delete: _0x3df652.key }), await _0x33c4bf.sendMessage(_0x3df652.chat, { text: bold("ES TEAMS V1.2 ANTIBADWORD") + "\n\n\u{1F92C} @" + _0x3df652.sender.split("@")[0] + ", please avoid profanity in this group.", mentions: [_0x3df652.sender], ...channelInfo() });
   } catch (_0x191fde) {
     console.error("Antibadword enforcement failed:", _0x191fde.message || _0x191fde);
   }
@@ -255,7 +255,7 @@ async function handleProfilePic(_0x545aeb, _0x39d8a0) {
   try {
     react(_0x545aeb, _0x39d8a0, "\u23F3");
     const _0x3befc9 = await _0x545aeb.profilePictureUrl(_0x1dda9f, "image"), _0x2ad0e5 = _0x545aeb.decodeJid(_0x545aeb.user.id);
-    await _0x545aeb.sendMessage(_0x2ad0e5, { image: { url: _0x3befc9 }, caption: bold("ES TEAMS V1 PROFILE PICTURE") + "\n\n@" + _0x1dda9f.split("@")[0], mentions: [_0x1dda9f], ...channelInfo() }), react(_0x545aeb, _0x39d8a0, "\u2705");
+    await _0x545aeb.sendMessage(_0x2ad0e5, { image: { url: _0x3befc9 }, caption: bold("ES TEAMS V1.2 PROFILE PICTURE") + "\n\n@" + _0x1dda9f.split("@")[0], mentions: [_0x1dda9f], ...channelInfo() }), react(_0x545aeb, _0x39d8a0, "\u2705");
   } catch (_0x55b9d8) {
     react(_0x545aeb, _0x39d8a0, "");
   }
@@ -265,7 +265,7 @@ const extraCommands = require("./lib/esteamsCommands")({ api, bold, sendBrandedR
 extraCommands.addToMenu(MENU_SECTIONS);
 const RESERVED_VIEW_ONCE_COMMANDS = new Set(["menu", "start", "sticker", "shazam", "wasted", "triggered", "pp", "public", "restart", "vv", "vo", "viewonce", "rvo", "setvvcmd", "setvv", "vvcommand"]);
 function isReservedViewOnceCommand(name) {
-  if (RESERVED_VIEW_ONCE_COMMANDS.has(name) || Object.prototype.hasOwnProperty.call(extraCommands.handlers, name)) return true;
+  if (RESERVED_VIEW_ONCE_COMMANDS.has(name) || pasted.NAMES.includes(name) || Object.prototype.hasOwnProperty.call(extraCommands.handlers, name)) return true;
   return MENU_SECTIONS.some((section) => section.commands.some((entry) => entry.trim().split(/[\s<|(]/, 1)[0].toLowerCase() === name));
 }
 async function handleOwnerMediaCommand(sock, m, command) {
@@ -389,11 +389,12 @@ async function handleToggle(sock, m, command) {
   }
   const on = entry[command] === void 0 ? !!info.fallback : !!entry[command];
   const next = on ? "off" : "on";
-  const body = bold("ES TEAMS V1 " + command.toUpperCase()) + "\n\n" + info.title + " is " + (on ? "\u{1F7E2} ON" : "\u{1F534} OFF") + (info.note ? "\n" + info.note : "");
+  const body = bold("ES TEAMS V1.2 " + command.toUpperCase()) + "\n\n" + info.title + " is " + (on ? "\u{1F7E2} ON" : "\u{1F534} OFF") + (info.note ? "\n" + info.note : "");
   const content = interactive.replyButtonsContent({ body, footer: String(global.wm), buttons: [{ id: prefix + command + " " + next, text: (on ? "\u274C" : "\u2705") + " TURN " + next.toUpperCase() }, { id: prefix + "menu list", text: "\u{1F4C2} OPEN MENU" }] });
   await interactive.send(sock, m.chat, content, { quoted: m }, () => m.reply(body + "\n\nType " + prefix + command + " " + next + " to change it."), "setting buttons");
   return true;
 }
+const pasted = require("./lib/pastedCommands");
 module.exports = async (sock, m) => {
   const _0x880b9e = m.reply.bind(m);
   m.reply = (_0x3dfca8, _0x46e311 = {}) => _0x880b9e(_0x3dfca8, { ...channelInfo(), ..._0x46e311 }), await enforceAntilink(sock, m), await enforceMute(sock, m), await enforceAntibadword(sock, m), await handleChatbotReply(sock, m), await handlePendingGuess(sock, m), await awardPassiveXp(sock, m);
@@ -402,12 +403,17 @@ module.exports = async (sock, m) => {
   const command = m.command?.toLowerCase();
   react(sock, m, "\u23F3");
   const plainReply = m.reply;
-  m.reply = (text, options = {}) => plainReply(typeof text === "string" && !text.includes(bold("ES TEAMS V1")) ? bold("ES TEAMS V1 " + String(command).toUpperCase()) + "\n\n" + text : text, options);
+  m.reply = (text, options = {}) => plainReply(typeof text === "string" && !text.includes(bold("ES TEAMS V1.2")) ? bold("ES TEAMS V1.2 " + String(command).toUpperCase()) + "\n\n" + text : text, options);
   try {
     if (await handleToggle(sock, m, command)) {
       await react(sock, m, "\u2705");
       return;
     }
+    const isOwner = !!(m.fromMe && m.key?.fromMe);
+    const requireOwner = () => {
+      if (!isOwner) throw new Error("Only the bot account owner can use this command.");
+    };
+    if (await pasted.handle(command, { sock, m, isOwner, requireOwner, requireGroupAdmin })) return;
     if (await handleOwnerMediaCommand(sock, m, command)) {
       await react(sock, m, "\u2705");
       return;
@@ -420,17 +426,17 @@ module.exports = async (sock, m) => {
       }
       case "ping": {
         const started = Date.now();
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 PING") + "\n\n" + bold("Speed:") + " " + (Date.now() - started) + "ms", quickReplies: [{ id: global.xprefix + "menu", text: "\u{1F4DC} Menu" }, { id: global.xprefix + "runtime", text: "\u23F1\uFE0F Runtime" }] });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 PING") + "\n\n" + bold("Speed:") + " " + (Date.now() - started) + "ms", quickReplies: [{ id: global.xprefix + "menu", text: "\u{1F4DC} Menu" }, { id: global.xprefix + "runtime", text: "\u23F1\uFE0F Runtime" }] });
         break;
       }
       case "runtime": {
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 RUNTIME") + "\n\n" + bold("Uptime:") + " " + runtime(process.uptime()), quickReplies: [{ id: global.xprefix + "menu", text: "\u{1F4DC} Menu" }, { id: global.xprefix + "ping", text: "\u{1F3D3} Ping" }] });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 RUNTIME") + "\n\n" + bold("Uptime:") + " " + runtime(process.uptime()), quickReplies: [{ id: global.xprefix + "menu", text: "\u{1F4DC} Menu" }, { id: global.xprefix + "ping", text: "\u{1F3D3} Ping" }] });
         break;
       }
       case "tiktok": {
         const link = requireArg(m.args, global.xprefix + "tiktok <video link>");
         const result = await api.downloadTiktok(link);
-        const body = bold("ES TEAMS V1 TIKTOK DOWNLOADER") + "\n\n" + bold("Author:") + " " + (result.author || "Unknown") + "\n" + bold("Description:") + " " + (result.description || "No description");
+        const body = bold("ES TEAMS V1.2 TIKTOK DOWNLOADER") + "\n\n" + bold("Author:") + " " + (result.author || "Unknown") + "\n" + bold("Description:") + " " + (result.description || "No description");
         if (result.video) {
           await sendBrandedReply(sock, m, { video: result.video, body });
         } else {
@@ -442,25 +448,25 @@ module.exports = async (sock, m) => {
       case "facebook": {
         const link = requireArg(m.args, global.xprefix + "facebook <video link>");
         const { videoUrl, title } = await api.downloadFacebook(link);
-        await sendBrandedReply(sock, m, { video: videoUrl, body: bold("ES TEAMS V1 FACEBOOK DOWNLOADER") + (title ? "\n\n" + bold("Title:") + " " + title : "") });
+        await sendBrandedReply(sock, m, { video: videoUrl, body: bold("ES TEAMS V1.2 FACEBOOK DOWNLOADER") + (title ? "\n\n" + bold("Title:") + " " + title : "") });
         break;
       }
       case "instagram": {
         const link = requireArg(m.args, global.xprefix + "instagram <reel/post link>");
         const { videoUrl, imageUrl, caption } = await api.downloadInstagram(link);
-        const body = bold("ES TEAMS V1 INSTAGRAM DOWNLOADER") + (caption ? "\n\n" + bold("Caption:") + " " + String(caption).slice(0, 500) : "");
+        const body = bold("ES TEAMS V1.2 INSTAGRAM DOWNLOADER") + (caption ? "\n\n" + bold("Caption:") + " " + String(caption).slice(0, 500) : "");
         await sendBrandedReply(sock, m, videoUrl ? { video: videoUrl, body } : { image: imageUrl, body });
         break;
       }
       case "twitter": {
         const link = requireArg(m.args, global.xprefix + "twitter <tweet link>");
         const { videoUrl, text } = await api.downloadTwitter(link);
-        await sendBrandedReply(sock, m, { video: videoUrl, body: bold("ES TEAMS V1 TWITTER DOWNLOADER") + (text ? "\n\n" + bold("Tweet:") + " " + String(text).slice(0, 400) : "") });
+        await sendBrandedReply(sock, m, { video: videoUrl, body: bold("ES TEAMS V1.2 TWITTER DOWNLOADER") + (text ? "\n\n" + bold("Tweet:") + " " + String(text).slice(0, 400) : "") });
         break;
       }
       case "ytmp4": {
         {
-          const _0x5914d5 = requireArg(m.args, global.xprefix + "ytmp4 <youtube link>"), _0x340dc8 = await api.downloadYoutube(_0x5914d5), _0x18d212 = bold("ES TEAMS V1 YOUTUBE DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x340dc8.title + "\n" + bold("Quality:") + " " + _0x340dc8.quality;
+          const _0x5914d5 = requireArg(m.args, global.xprefix + "ytmp4 <youtube link>"), _0x340dc8 = await api.downloadYoutube(_0x5914d5), _0x18d212 = bold("ES TEAMS V1.2 YOUTUBE DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x340dc8.title + "\n" + bold("Quality:") + " " + _0x340dc8.quality;
           await sendBrandedReply(sock, m, { video: _0x340dc8.download_url, body: _0x18d212 });
           break;
         }
@@ -469,46 +475,46 @@ module.exports = async (sock, m) => {
         const link = requireArg(m.args, global.xprefix + "spotify <spotify track link>");
         if (!link.startsWith("https://open.spotify.com/track/")) throw new Error("Please provide a valid Spotify track link.");
         const track = await api.downloadSpotify(link);
-        const body = bold("ES TEAMS V1 SPOTIFY DOWNLOADER") + "\n\n" + bold("Title:") + " " + track.title + "\n" + bold("Artist:") + " " + (track.channel || "Unknown");
+        const body = bold("ES TEAMS V1.2 SPOTIFY DOWNLOADER") + "\n\n" + bold("Title:") + " " + track.title + "\n" + bold("Artist:") + " " + (track.channel || "Unknown");
         await sendBrandedReply(sock, m, { image: track.thumbnail || global.botImage, body, extraButtons: [{ displayText: "Download Now", url: track.DownloadLink }] });
         break;
       }
       case "play": {
         {
           const _0x34f2fa = requireArg(m.args, global.xprefix + "play <song name>"), _0x471af3 = await api.downloadSong(_0x34f2fa);
-          await sendBrandedReply(sock, m, { image: _0x471af3.thumbnail || global.botImage, body: bold("ES TEAMS V1 MUSIC DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x471af3.title }), await sock.sendMessage(m.chat, { audio: { url: _0x471af3.audio.download_url }, mimetype: "audio/mpeg", ...channelInfo() }, { quoted: m });
+          await sendBrandedReply(sock, m, { image: _0x471af3.thumbnail || global.botImage, body: bold("ES TEAMS V1.2 MUSIC DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x471af3.title }), await sock.sendMessage(m.chat, { audio: { url: _0x471af3.audio.download_url }, mimetype: "audio/mpeg", ...channelInfo() }, { quoted: m });
           break;
         }
       }
       case "video": {
         const _0x1a39e6 = requireArg(m.args, global.xprefix + "video <title>"), _0x4bc588 = await api.downloadVideoSong(_0x1a39e6);
-        await sendBrandedReply(sock, m, { image: _0x4bc588.thumbnail || global.botImage, body: bold("ES TEAMS V1 VIDEO DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x4bc588.title }), await sock.sendMessage(m.chat, { video: { url: _0x4bc588.videoUrl }, mimetype: "video/mp4", ...channelInfo() }, { quoted: m });
+        await sendBrandedReply(sock, m, { image: _0x4bc588.thumbnail || global.botImage, body: bold("ES TEAMS V1.2 VIDEO DOWNLOADER") + "\n\n" + bold("Title:") + " " + _0x4bc588.title }), await sock.sendMessage(m.chat, { video: { url: _0x4bc588.videoUrl }, mimetype: "video/mp4", ...channelInfo() }, { quoted: m });
         break;
       }
       case "apk": {
         const name = requireArg(m.args, global.xprefix + "apk <app name>");
         const app = await api.downloadApk(name);
-        const body = bold("ES TEAMS V1 APK DOWNLOADER") + "\n\n" + bold("App Name:") + " " + app.apk_name;
+        const body = bold("ES TEAMS V1.2 APK DOWNLOADER") + "\n\n" + bold("App Name:") + " " + app.apk_name;
         await sendBrandedReply(sock, m, { image: app.thumbnail || global.botImage, body, extraButtons: [{ displayText: "Open Download Page", url: app.download_link }] });
         break;
       }
       case "gdrive": {
         const link = requireArg(m.args, global.xprefix + "gdrive <google drive link>");
         const file = await api.downloadGdrive(link);
-        const body = bold("ES TEAMS V1 GOOGLE DRIVE") + "\n\n" + bold("Name:") + " " + file.name + "\n" + bold("Size:") + " " + file.size + (file.mimeType ? "\n" + bold("Type:") + " " + file.mimeType : "");
+        const body = bold("ES TEAMS V1.2 GOOGLE DRIVE") + "\n\n" + bold("Name:") + " " + file.name + "\n" + bold("Size:") + " " + file.size + (file.mimeType ? "\n" + bold("Type:") + " " + file.mimeType : "");
         await sendBrandedReply(sock, m, { image: file.thumbnail || global.botImage, body, extraButtons: [{ displayText: "Download File", url: file.download_link }] });
         break;
       }
       case "webdl": {
         const link = requireArg(m.args, global.xprefix + "webdl <website url>");
         const result = await api.downloadWebsite(link);
-        const body = bold("ES TEAMS V1 WEBSITE DOWNLOADER") + (result.contentType ? "\n\n" + bold("Type:") + " " + result.contentType : "") + "\n" + bold("Size:") + " " + result.size;
+        const body = bold("ES TEAMS V1.2 WEBSITE DOWNLOADER") + (result.contentType ? "\n\n" + bold("Type:") + " " + result.contentType : "") + "\n" + bold("Size:") + " " + result.size;
         await sendBrandedReply(sock, m, { image: global.botImage, body, extraButtons: [{ displayText: "Download", url: result.downloadUrl }] });
         break;
       }
       case "lyrics": {
         {
-          const _0x581da2 = requireArg(m.args, global.xprefix + "lyrics <song name>"), { artist: _0x4d7379, title: _0x5d487d, lyrics: _0x3aa6e4 } = await api.getLyrics(_0x581da2), _0x669008 = _0x3aa6e4.length > 1500 ? _0x3aa6e4.slice(0, 1500) + "\n\n...(truncated)" : _0x3aa6e4, _0x70d785 = bold("ES TEAMS V1 LYRICS") + "\n\n" + bold("Artist:") + " " + _0x4d7379 + "\n" + bold("Title:") + " " + _0x5d487d + "\n\n" + _0x669008;
+          const _0x581da2 = requireArg(m.args, global.xprefix + "lyrics <song name>"), { artist: _0x4d7379, title: _0x5d487d, lyrics: _0x3aa6e4 } = await api.getLyrics(_0x581da2), _0x669008 = _0x3aa6e4.length > 1500 ? _0x3aa6e4.slice(0, 1500) + "\n\n...(truncated)" : _0x3aa6e4, _0x70d785 = bold("ES TEAMS V1.2 LYRICS") + "\n\n" + bold("Artist:") + " " + _0x4d7379 + "\n" + bold("Title:") + " " + _0x5d487d + "\n\n" + _0x669008;
           await sendBrandedReply(sock, m, { image: global.botImage, body: _0x70d785 });
           break;
         }
@@ -516,67 +522,67 @@ module.exports = async (sock, m) => {
       case "weather": {
         const city = requireArg(m.args, global.xprefix + "weather <city>");
         const weather = await api.getWeather(city);
-        const body = bold("ES TEAMS V1 WEATHER") + "\n\n" + bold("Location:") + " " + weather.location + "\n" + bold("Condition:") + " " + weather.condition + "\n" + bold("Temperature:") + " " + weather.temperature_c + "\xB0C\n" + bold("Wind Speed:") + " " + weather.windspeed_kmh + " km/h" + (weather.observed_at ? "\n" + bold("Observed:") + " " + String(weather.observed_at).replace("T", " ") : "");
+        const body = bold("ES TEAMS V1.2 WEATHER") + "\n\n" + bold("Location:") + " " + weather.location + "\n" + bold("Condition:") + " " + weather.condition + "\n" + bold("Temperature:") + " " + weather.temperature_c + "\xB0C\n" + bold("Wind Speed:") + " " + weather.windspeed_kmh + " km/h" + (weather.observed_at ? "\n" + bold("Observed:") + " " + String(weather.observed_at).replace("T", " ") : "");
         await sendBrandedReply(sock, m, { image: global.botImage, body });
         break;
       }
       case "technews": {
         const stories = await api.getTechNews(5);
         const list = stories.map((story, index) => bold(String(index + 1) + ". ") + story.title + "\n" + bold("Score:") + " " + story.score + (story.author ? "  " + bold("By:") + " " + story.author : "") + "\n" + story.url).join("\n\n");
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 TECH NEWS") + "\n\n" + list });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 TECH NEWS") + "\n\n" + list });
         break;
       }
       case "ttstalk": {
         const username = requireArg(m.args, global.xprefix + "ttstalk <username>");
         const { user, stats } = await api.tiktokStalk(username);
-        const body = bold("ES TEAMS V1 TIKTOK STALKER") + "\n\n" + bold("Username:") + " " + user.uniqueId + "\n" + bold("Nickname:") + " " + user.nickname + "\n" + bold("Verified:") + " " + (user.verified ? "Yes" : "No") + "\n" + bold("Followers:") + " " + stats.followerCount.toLocaleString() + "\n" + bold("Following:") + " " + stats.followingCount.toLocaleString() + "\n" + bold("Likes:") + " " + stats.heartCount.toLocaleString() + "\n" + bold("Videos:") + " " + stats.videoCount.toLocaleString() + (user.bio ? "\n" + bold("Bio:") + " " + user.bio : "");
+        const body = bold("ES TEAMS V1.2 TIKTOK STALKER") + "\n\n" + bold("Username:") + " " + user.uniqueId + "\n" + bold("Nickname:") + " " + user.nickname + "\n" + bold("Verified:") + " " + (user.verified ? "Yes" : "No") + "\n" + bold("Followers:") + " " + stats.followerCount.toLocaleString() + "\n" + bold("Following:") + " " + stats.followingCount.toLocaleString() + "\n" + bold("Likes:") + " " + stats.heartCount.toLocaleString() + "\n" + bold("Videos:") + " " + stats.videoCount.toLocaleString() + (user.bio ? "\n" + bold("Bio:") + " " + user.bio : "");
         await sendBrandedReply(sock, m, { image: user.avatarLarger || global.botImage, body });
         break;
       }
       case "igstalk": {
         const username = requireArg(m.args, global.xprefix + "igstalk <username>");
         const profile = await api.igStalk(username);
-        const body = bold("ES TEAMS V1 INSTAGRAM STALKER") + "\n\n" + bold("Username:") + " " + profile.username + (profile.name ? "\n" + bold("Name:") + " " + profile.name : "") + (profile.bio ? "\n" + bold("Bio:") + " " + profile.bio : "");
+        const body = bold("ES TEAMS V1.2 INSTAGRAM STALKER") + "\n\n" + bold("Username:") + " " + profile.username + (profile.name ? "\n" + bold("Name:") + " " + profile.name : "") + (profile.bio ? "\n" + bold("Bio:") + " " + profile.bio : "");
         await sendBrandedReply(sock, m, { image: profile.avatar || global.botImage, body });
         break;
       }
       case "qr": {
         {
           const _0x330c23 = requireArg(m.args, global.xprefix + "qr <text or link>"), _0x3d5de = await api.generateQr(_0x330c23);
-          await sendBrandedReply(sock, m, { image: _0x3d5de, body: bold("ES TEAMS V1 QR CODE") });
+          await sendBrandedReply(sock, m, { image: _0x3d5de, body: bold("ES TEAMS V1.2 QR CODE") });
           break;
         }
       }
       case "tinyurl": {
         const _0x2edc47 = requireArg(m.args, global.xprefix + "tinyurl <link>"), _0x995f7f = await api.shortenUrl(_0x2edc47);
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 URL SHORTENER") + "\n\n" + _0x995f7f });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 URL SHORTENER") + "\n\n" + _0x995f7f });
         break;
       }
       case "removebg": {
         const _0x4486a2 = requireQuotedImage(m, "Reply to an image with " + global.xprefix + "removebg"), _0x2109af = await _0x4486a2.download(), _0x226bbc = await api.uploadImage(_0x2109af, "image.jpg");
         if (!_0x226bbc.startsWith("https://")) throw new Error("Failed to upload the image.");
         const _0x200bc9 = await api.removeBg(_0x226bbc);
-        await sendBrandedReply(sock, m, { image: _0x200bc9, body: bold("ES TEAMS V1 BACKGROUND REMOVER") });
+        await sendBrandedReply(sock, m, { image: _0x200bc9, body: bold("ES TEAMS V1.2 BACKGROUND REMOVER") });
         break;
       }
       case "ssweb": {
         const _0x318ee9 = requireArg(m.args, global.xprefix + "ssweb <website url>");
         if (!_0x318ee9.startsWith("http")) throw new Error("Please provide a valid website URL.");
         const _0x1c922c = await api.screenshotWebsite(_0x318ee9);
-        await sendBrandedReply(sock, m, { image: _0x1c922c, body: bold("ES TEAMS V1 WEBSITE SCREENSHOT") });
+        await sendBrandedReply(sock, m, { image: _0x1c922c, body: bold("ES TEAMS V1.2 WEBSITE SCREENSHOT") });
         break;
       }
       case "flux": {
         {
           const _0x49aacf = requireArg(m.args, global.xprefix + "flux <image prompt>"), _0x43a322 = await api.generateFlux(_0x49aacf);
-          await sendBrandedReply(sock, m, { image: _0x43a322, body: bold("ES TEAMS V1 AI IMAGE GENERATOR") });
+          await sendBrandedReply(sock, m, { image: _0x43a322, body: bold("ES TEAMS V1.2 AI IMAGE GENERATOR") });
           break;
         }
       }
       case "write": {
         const text = requireArg(m.args, global.xprefix + "write <your text>");
         const image = await api.generateBookQuote(text);
-        await sendBrandedReply(sock, m, { image, body: bold("ES TEAMS V1 BOOK WRITER") });
+        await sendBrandedReply(sock, m, { image, body: bold("ES TEAMS V1.2 BOOK WRITER") });
         break;
       }
       case "logo": {
@@ -591,13 +597,13 @@ module.exports = async (sock, m) => {
             }
           }
           const _0x2c263d = await api.generateLogo(_0x21773f, _0x15b8d7, _0x31093a || "ES TEAMS TECH");
-          await sendBrandedReply(sock, m, { image: _0x2c263d, body: bold("ES TEAMS V1 LOGO MAKER") });
+          await sendBrandedReply(sock, m, { image: _0x2c263d, body: bold("ES TEAMS V1.2 LOGO MAKER") });
           break;
         }
       }
       case "gpt": {
         const _0x15e307 = requireArg(m.args, global.xprefix + "gpt <question>"), _0x32b19b = await api.askGpt(_0x15e307);
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 AI") + "\n\n" + _0x32b19b });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 AI") + "\n\n" + _0x32b19b });
         break;
       }
       case "sticker": {
@@ -612,7 +618,7 @@ module.exports = async (sock, m) => {
         if (!media || !/audio|video/i.test(media.mime || "")) throw new Error("Reply to an audio or video with " + global.xprefix + "shazam");
         const buffer = await media.download();
         const song = await api.recognizeSong(buffer, /video/i.test(media.mime) ? "clip.mp4" : "clip.mp3");
-        const body = bold("ES TEAMS V1 SHAZAM") + "\n\n" + bold("Song:") + " " + song.title + "\n" + bold("Artist:") + " " + song.artist + "\n" + bold("Album:") + " " + (song.album || "Unknown") + (song.releaseDate ? "\n" + bold("Released:") + " " + song.releaseDate : "");
+        const body = bold("ES TEAMS V1.2 SHAZAM") + "\n\n" + bold("Song:") + " " + song.title + "\n" + bold("Artist:") + " " + song.artist + "\n" + bold("Album:") + " " + (song.album || "Unknown") + (song.releaseDate ? "\n" + bold("Released:") + " " + song.releaseDate : "");
         const extraButtons = [];
         if (song.spotifyUrl) extraButtons.push({ displayText: "Spotify", url: song.spotifyUrl });
         if (song.appleMusicUrl) extraButtons.push({ displayText: "Apple Music", url: song.appleMusicUrl });
@@ -624,45 +630,45 @@ module.exports = async (sock, m) => {
         const _0x2ab2a3 = requireQuotedImage(m, "Reply to an image with " + global.xprefix + "wasted"), _0x1a4360 = await _0x2ab2a3.download(), _0x213ed8 = await api.uploadImage(_0x1a4360, "image.jpg");
         if (!_0x213ed8.startsWith("https://")) throw new Error("Failed to upload the image.");
         const _0x23ee71 = await api.applyCanvasEffect("wasted", _0x213ed8);
-        await sendBrandedReply(sock, m, { image: _0x23ee71, body: bold("ES TEAMS V1 WASTED") });
+        await sendBrandedReply(sock, m, { image: _0x23ee71, body: bold("ES TEAMS V1.2 WASTED") });
         break;
       }
       case "triggered": {
         const _0x429cad = requireQuotedImage(m, "Reply to an image with " + global.xprefix + "triggered"), _0x4ba6a6 = await _0x429cad.download(), _0x303bef = await api.uploadImage(_0x4ba6a6, "image.jpg");
         if (!_0x303bef.startsWith("https://")) throw new Error("Failed to upload the image.");
         const _0x101f49 = await api.applyCanvasEffect("triggered", _0x303bef);
-        await sendBrandedReply(sock, m, { image: _0x101f49, body: bold("ES TEAMS V1 TRIGGERED") });
+        await sendBrandedReply(sock, m, { image: _0x101f49, body: bold("ES TEAMS V1.2 TRIGGERED") });
         break;
       }
       case "joke": {
         const { joke } = await api.getJoke();
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 JOKE") + "\n\n\u{1F602} " + joke });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 JOKE") + "\n\n\u{1F602} " + joke });
         break;
       }
       case "quran": {
         const reference = requireArg(m.args, global.xprefix + "quran <surah number 1-114 or surah:ayah, e.g. 2:255>");
         const verse = await api.getQuran(reference);
-        const body = bold("ES TEAMS V1 QURAN READER") + "\n\n" + bold("Surah:") + " " + (verse.surah || verse.reference) + "\n" + bold("Verse:") + " " + verse.reference + "\n\n" + String(verse.text).trim();
+        const body = bold("ES TEAMS V1.2 QURAN READER") + "\n\n" + bold("Surah:") + " " + (verse.surah || verse.reference) + "\n" + bold("Verse:") + " " + verse.reference + "\n\n" + String(verse.text).trim();
         await sendBrandedReply(sock, m, { image: global.botImage, body });
         break;
       }
       case "bible": {
         const reference = requireArg(m.args, global.xprefix + "bible <e.g. John 3:16>");
         const passage = await api.getBible(reference);
-        const body = bold("ES TEAMS V1 BIBLE READER") + "\n\n" + bold("Passage:") + " " + passage.reference + (passage.translation ? "\n" + bold("Translation:") + " " + passage.translation : "") + "\n\n" + passage.text.trim();
+        const body = bold("ES TEAMS V1.2 BIBLE READER") + "\n\n" + bold("Passage:") + " " + passage.reference + (passage.translation ? "\n" + bold("Translation:") + " " + passage.translation : "") + "\n\n" + passage.text.trim();
         await sendBrandedReply(sock, m, { image: global.botImage, body });
         break;
       }
       case "horoscope": {
         {
-          const _0x265699 = requireArg(m.args, global.xprefix + "horoscope <sign, e.g. aries>").toLowerCase(), _0x2fde19 = await api.getHoroscope(_0x265699), _0x55cdf4 = bold("ES TEAMS V1 HOROSCOPE") + "\n\n" + bold("Sign:") + " " + _0x2fde19.sign + "\n" + bold("Date:") + " " + _0x2fde19.date + "\n\n" + _0x2fde19.horoscope;
+          const _0x265699 = requireArg(m.args, global.xprefix + "horoscope <sign, e.g. aries>").toLowerCase(), _0x2fde19 = await api.getHoroscope(_0x265699), _0x55cdf4 = bold("ES TEAMS V1.2 HOROSCOPE") + "\n\n" + bold("Sign:") + " " + _0x2fde19.sign + "\n" + bold("Date:") + " " + _0x2fde19.date + "\n\n" + _0x2fde19.horoscope;
           await sendBrandedReply(sock, m, { image: global.botImage, body: _0x55cdf4 });
           break;
         }
       }
       case "trend": {
         {
-          const _0x58927f = await api.getTrendingCoins(), _0x45fbab = bold("ES TEAMS V1 CRYPTO TRENDS") + "\n\nTop trending coins (24h):\n\n" + _0x58927f.map((_0x3a7e90) => _0x3a7e90.rank + ". " + _0x3a7e90.name + " (" + _0x3a7e90.symbol + ")\n\u{1F4B0} " + _0x3a7e90.price + "  \u{1F4CA} " + _0x3a7e90.change24h + "  \u{1F3C5} " + _0x3a7e90.marketRank).join("\n\n");
+          const _0x58927f = await api.getTrendingCoins(), _0x45fbab = bold("ES TEAMS V1.2 CRYPTO TRENDS") + "\n\nTop trending coins (24h):\n\n" + _0x58927f.map((_0x3a7e90) => _0x3a7e90.rank + ". " + _0x3a7e90.name + " (" + _0x3a7e90.symbol + ")\n\u{1F4B0} " + _0x3a7e90.price + "  \u{1F4CA} " + _0x3a7e90.change24h + "  \u{1F3C5} " + _0x3a7e90.marketRank).join("\n\n");
           await sendBrandedReply(sock, m, { image: global.botImage, body: _0x45fbab });
           break;
         }
@@ -675,7 +681,7 @@ module.exports = async (sock, m) => {
         const details = isChannel
           ? bold("Channel JID:") + " " + currentChat + (serverMessageId ? "\n" + bold("Server message ID:") + " " + serverMessageId : "")
           : bold("JID:") + " " + target;
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 JID") + "\n\n" + details });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 JID") + "\n\n" + details });
         break;
       }
       case "info": {
@@ -694,27 +700,27 @@ module.exports = async (sock, m) => {
             _0x171561 = await sock.profilePictureUrl(_0x272a07, "image");
           } catch {
           }
-          const _0x3e5614 = bold("ES TEAMS V1 USER INFO") + "\n\n" + bold("Name:") + " " + _0x559142 + "\n" + bold("Number:") + " +" + _0x272a07.split("@")[0] + "\n" + bold("About:") + " " + _0xd0926d;
+          const _0x3e5614 = bold("ES TEAMS V1.2 USER INFO") + "\n\n" + bold("Name:") + " " + _0x559142 + "\n" + bold("Number:") + " +" + _0x272a07.split("@")[0] + "\n" + bold("About:") + " " + _0xd0926d;
           await sendBrandedReply(sock, m, { image: _0x171561, body: _0x3e5614 });
           break;
         }
       }
       case "sysinfo": {
         {
-          const _0x19a6e0 = os.totalmem(), _0x1b7642 = os.freemem(), _0x3cb9c6 = Math.round((_0x19a6e0 - _0x1b7642) / _0x19a6e0 * 100), _0x8fa9d3 = Math.min(Math.round(os.loadavg()[0] / os.cpus().length * 100), 100), _0x3362a7 = (_0x4053fa, _0x178fea = 12) => "\u2588".repeat(Math.round(_0x4053fa / 100 * _0x178fea)) + "\u2591".repeat(_0x178fea - Math.round(_0x4053fa / 100 * _0x178fea)), _0x26e558 = bold("ES TEAMS V1 SYSTEM INFO") + "\n\n\u{1F4BE} RAM: " + _0x3362a7(_0x3cb9c6) + " " + _0x3cb9c6 + "%\n\u26A1 CPU: " + _0x3362a7(_0x8fa9d3) + " " + _0x8fa9d3 + "%\n\u23F1 " + bold("Uptime:") + " " + runtime(process.uptime());
+          const _0x19a6e0 = os.totalmem(), _0x1b7642 = os.freemem(), _0x3cb9c6 = Math.round((_0x19a6e0 - _0x1b7642) / _0x19a6e0 * 100), _0x8fa9d3 = Math.min(Math.round(os.loadavg()[0] / os.cpus().length * 100), 100), _0x3362a7 = (_0x4053fa, _0x178fea = 12) => "\u2588".repeat(Math.round(_0x4053fa / 100 * _0x178fea)) + "\u2591".repeat(_0x178fea - Math.round(_0x4053fa / 100 * _0x178fea)), _0x26e558 = bold("ES TEAMS V1.2 SYSTEM INFO") + "\n\n\u{1F4BE} RAM: " + _0x3362a7(_0x3cb9c6) + " " + _0x3cb9c6 + "%\n\u26A1 CPU: " + _0x3362a7(_0x8fa9d3) + " " + _0x8fa9d3 + "%\n\u23F1 " + bold("Uptime:") + " " + runtime(process.uptime());
           await sendBrandedReply(sock, m, { image: global.botImage, body: _0x26e558 });
           break;
         }
       }
       case "tempmail": {
         const inbox = await api.createTempMail();
-        const body = bold("ES TEAMS V1 TEMP MAIL") + "\n\n" + bold("Email:") + " " + inbox.email + "\n" + bold("Mail Key:") + " " + inbox.session_id + "\n\nUse " + global.xprefix + "checkmail " + inbox.session_id + " to check the inbox.";
+        const body = bold("ES TEAMS V1.2 TEMP MAIL") + "\n\n" + bold("Email:") + " " + inbox.email + "\n" + bold("Mail Key:") + " " + inbox.session_id + "\n\nUse " + global.xprefix + "checkmail " + inbox.session_id + " to check the inbox.";
         await sendBrandedReply(sock, m, { image: global.botImage, body });
         break;
       }
       case "checkmail": {
         const _0x1471cc = requireArg(m.args, global.xprefix + "checkmail <mail key>"), _0x10c054 = await api.checkTempMail(_0x1471cc), _0xe09fc = _0x10c054.slice(0, 5).map((_0x3c1715, _0x13c50) => bold("Mail " + (_0x13c50 + 1)) + "\n" + bold("From:") + " " + _0x3c1715.fromAddr + "\n" + bold("Subject:") + " " + _0x3c1715.headerSubject + "\n\n" + _0x3c1715.text).join("\n\n\u2014\u2014\u2014\n\n");
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 MAIL INBOX") + "\n\n" + _0xe09fc });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 MAIL INBOX") + "\n\n" + _0xe09fc });
         break;
       }
       case "imgscan": {
@@ -722,7 +728,7 @@ module.exports = async (sock, m) => {
           const _0x42e99e = requireQuotedImage(m, "Reply to an image with " + global.xprefix + "imgscan"), _0xf3d41a = await _0x42e99e.download(), _0x4a9981 = await api.uploadImage(_0xf3d41a, "image.jpg");
           if (!_0x4a9981.startsWith("https://")) throw new Error("Failed to upload the image.");
           const _0x3135d0 = await api.scanImage(_0x4a9981);
-          await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 IMAGE SCANNER") + "\n\n" + _0x3135d0 });
+          await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 IMAGE SCANNER") + "\n\n" + _0x3135d0 });
           break;
         }
       }
@@ -730,7 +736,7 @@ module.exports = async (sock, m) => {
         const _0x3da814 = requireQuotedImage(m, "Reply to an image containing a QR code with " + global.xprefix + "scanqr"), _0x2c598b = await _0x3da814.download(), _0x3291c8 = await api.uploadImage(_0x2c598b, "qr.jpg");
         if (!_0x3291c8.startsWith("https://")) throw new Error("Failed to upload the image.");
         const _0x1c9dec = await api.readQrFromImage(_0x3291c8);
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 QR READER") + "\n\n" + _0x1c9dec });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 QR READER") + "\n\n" + _0x1c9dec });
         break;
       }
       case "jail": {
@@ -738,7 +744,7 @@ module.exports = async (sock, m) => {
           const _0x4dfbaf = requireQuotedImage(m, "Reply to an image with " + global.xprefix + "jail"), _0x3911b9 = await _0x4dfbaf.download(), _0x34f3cb = await api.uploadImage(_0x3911b9, "image.jpg");
           if (!_0x34f3cb.startsWith("https://")) throw new Error("Failed to upload the image.");
           const _0xdafb56 = await api.applyJailFilter(_0x34f3cb);
-          await sendBrandedReply(sock, m, { image: _0xdafb56, body: bold("ES TEAMS V1 JAIL FILTER") });
+          await sendBrandedReply(sock, m, { image: _0xdafb56, body: bold("ES TEAMS V1.2 JAIL FILTER") });
           break;
         }
       }
@@ -750,7 +756,7 @@ module.exports = async (sock, m) => {
       }
       case "trivia": {
         {
-          const _0x46a68d = await api.getTrivia(), _0x8c567a = _0x46a68d.options.map((_0x36b54c, _0x2c2014) => String.fromCharCode(65 + _0x2c2014) + ". " + _0x36b54c).join("\n"), _0x3b3484 = bold("ES TEAMS V1 TRIVIA") + "\n\n" + bold("Category:") + " " + _0x46a68d.category + "\n\n" + _0x46a68d.question + "\n\n" + _0x8c567a + "\n\n\u23F3 30 seconds \u2014 reply with the answer!";
+          const _0x46a68d = await api.getTrivia(), _0x8c567a = _0x46a68d.options.map((_0x36b54c, _0x2c2014) => String.fromCharCode(65 + _0x2c2014) + ". " + _0x36b54c).join("\n"), _0x3b3484 = bold("ES TEAMS V1.2 TRIVIA") + "\n\n" + bold("Category:") + " " + _0x46a68d.category + "\n\n" + _0x46a68d.question + "\n\n" + _0x8c567a + "\n\n\u23F3 30 seconds \u2014 reply with the answer!";
           pendingGuessGames.set(m.chat, { answer: _0x46a68d.answer }), await sendBrandedReply(sock, m, { image: global.botImage, body: _0x3b3484 }), setTimeout(async () => {
             if (pendingGuessGames.get(m.chat)?.answer === _0x46a68d.answer) {
               pendingGuessGames.delete(m.chat), await m.reply("\u231B Time's up! The correct answer was: " + bold(_0x46a68d.answer)).catch(() => {
@@ -762,7 +768,7 @@ module.exports = async (sock, m) => {
       }
       case "riddle": {
         const _0x377a42 = RIDDLES[Math.floor(Math.random() * RIDDLES.length)];
-        pendingGuessGames.set(m.chat, { answer: _0x377a42.a }), await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 RIDDLE") + "\n\n\u{1F9E9} " + _0x377a42.q + "\n\n\u23F3 60 seconds \u2014 reply with your answer!" }), setTimeout((async () => {
+        pendingGuessGames.set(m.chat, { answer: _0x377a42.a }), await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 RIDDLE") + "\n\n\u{1F9E9} " + _0x377a42.q + "\n\n\u23F3 60 seconds \u2014 reply with your answer!" }), setTimeout((async () => {
           {
             if (pendingGuessGames.get(m.chat)?.answer === _0x377a42.a) {
               pendingGuessGames.delete(m.chat), await m.reply("\u231B Time's up! The answer was: " + bold(_0x377a42.a)).catch(() => {
@@ -775,17 +781,17 @@ module.exports = async (sock, m) => {
       case "8ball": {
         const question = requireArg(m.args, global.xprefix + "8ball <question>");
         const answer = EIGHT_BALL_ANSWERS[Math.floor(Math.random() * EIGHT_BALL_ANSWERS.length)];
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 MAGIC 8 BALL") + "\n\n\u{1F3B1} " + bold("Question:") + " " + question + "\n" + bold("Answer:") + " " + answer });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 MAGIC 8 BALL") + "\n\n\u{1F3B1} " + bold("Question:") + " " + question + "\n" + bold("Answer:") + " " + answer });
         break;
       }
       case "truth": {
         const question = TRUTH_QUESTIONS[Math.floor(Math.random() * TRUTH_QUESTIONS.length)];
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 TRUTH") + "\n\n\u{1F633} " + question });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 TRUTH") + "\n\n\u{1F633} " + question });
         break;
       }
       case "dare": {
         const prompt = DARE_PROMPTS[Math.floor(Math.random() * DARE_PROMPTS.length)];
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 DARE") + "\n\n\u{1F525} " + prompt });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 DARE") + "\n\n\u{1F525} " + prompt });
         break;
       }
       case "ship": {
@@ -798,7 +804,7 @@ module.exports = async (sock, m) => {
           second = mentioned[0];
         } else throw new Error("Usage: " + global.xprefix + "ship @user1 @user2");
         const percent = Math.floor(Math.random() * 101), filled = Math.round(percent / 10), meter = "\u2588".repeat(filled) + "\u2591".repeat(10 - filled);
-        await sock.sendMessage(m.chat, { text: bold("ES TEAMS V1 SHIP") + "\n\n\u{1F498} @" + first.split("@")[0] + " + @" + second.split("@")[0] + "\n\n" + bold("Match:") + " " + meter + " " + percent + "%", mentions: [first, second], ...channelInfo() }, { quoted: m });
+        await sock.sendMessage(m.chat, { text: bold("ES TEAMS V1.2 SHIP") + "\n\n\u{1F498} @" + first.split("@")[0] + " + @" + second.split("@")[0] + "\n\n" + bold("Match:") + " " + meter + " " + percent + "%", mentions: [first, second], ...channelInfo() }, { quoted: m });
         break;
       }
       case "level":
@@ -806,7 +812,7 @@ module.exports = async (sock, m) => {
         {
           if (!m.isGroup) throw new Error("This command can only be used in a group.");
           const _0x265d27 = resolveTarget(m) || m.sender, _0x520f7b = global.db.groups[m.chat]?.xp || {}, _0x2f40ee = _0x520f7b[_0x265d27] || 0, _0x524036 = levelFromXp(_0x2f40ee), _0x21a1ee = xpForLevel(_0x524036 + 1), _0x2c1658 = Object.entries(_0x520f7b).sort((_0x3263e0, _0x356fc9) => _0x356fc9[1] - _0x3263e0[1]), _0x196caa = _0x2c1658.findIndex(([_0xf8326f]) => _0xf8326f === _0x265d27) + 1 || _0x2c1658.length + 1;
-          await m.reply(bold("ES TEAMS V1 LEVEL") + "\n\n" + bold("User:") + " @" + _0x265d27.split("@")[0] + "\n" + bold("Level:") + " " + _0x524036 + "\n" + bold("XP:") + " " + _0x2f40ee + " / " + _0x21a1ee + "\n" + bold("Rank:") + " #" + _0x196caa + " in this group");
+          await m.reply(bold("ES TEAMS V1.2 LEVEL") + "\n\n" + bold("User:") + " @" + _0x265d27.split("@")[0] + "\n" + bold("Level:") + " " + _0x524036 + "\n" + bold("XP:") + " " + _0x2f40ee + " / " + _0x21a1ee + "\n" + bold("Rank:") + " #" + _0x196caa + " in this group");
           break;
         }
       }
@@ -816,7 +822,7 @@ module.exports = async (sock, m) => {
         const _0x2f756d = global.db.groups[m.chat]?.xp || {}, _0x317e6d = Object.entries(_0x2f756d).sort((_0x452852, _0x32696f) => _0x32696f[1] - _0x452852[1]).slice(0, 10);
         if (!_0x317e6d.length) throw new Error("No chat activity tracked yet in this group.");
         const _0x523deb = _0x317e6d.map(([_0x4b62b4, _0x40a8d0], _0x2ba4f2) => _0x2ba4f2 + 1 + ". @" + _0x4b62b4.split("@")[0] + " \u2014 Level " + levelFromXp(_0x40a8d0) + " (" + _0x40a8d0 + " XP)");
-        await m.reply(bold("ES TEAMS V1 LEADERBOARD") + "\n\n" + _0x523deb.join("\n"));
+        await m.reply(bold("ES TEAMS V1.2 LEADERBOARD") + "\n\n" + _0x523deb.join("\n"));
         break;
       }
       case "daily": {
@@ -826,12 +832,12 @@ module.exports = async (sock, m) => {
         user.streak = hoursSince <= 48 ? (user.streak || 0) + 1 : 1, user.lastDaily = now;
         const bonus = 20 + user.streak * 5;
         if (m.isGroup) await addXp(m, m.sender, bonus);
-        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1 DAILY REWARD") + "\n\n\u{1F381} " + bold("Daily claimed!") + "\n" + bold("Streak:") + " " + user.streak + " day" + (user.streak === 1 ? "" : "s") + "\n" + bold("Bonus:") + " +" + bonus + " XP" + (m.isGroup ? "" : "\n\n(claim inside a group to add it to a leaderboard)") });
+        await sendBrandedReply(sock, m, { image: global.botImage, body: bold("ES TEAMS V1.2 DAILY REWARD") + "\n\n\u{1F381} " + bold("Daily claimed!") + "\n" + bold("Streak:") + " " + user.streak + " day" + (user.streak === 1 ? "" : "s") + "\n" + bold("Bonus:") + " +" + bonus + " XP" + (m.isGroup ? "" : "\n\n(claim inside a group to add it to a leaderboard)") });
         break;
       }
       case "streak": {
         const target = resolveTarget(m) || m.sender, user = global.db.users[target] || {}, days = user.streak || 0;
-        await sock.sendMessage(m.chat, { text: bold("ES TEAMS V1 STREAK") + "\n\n\u{1F525} @" + target.split("@")[0] + bold("'s streak:") + " " + days + " day" + (days === 1 ? "" : "s"), mentions: [target], ...channelInfo() }, { quoted: m });
+        await sock.sendMessage(m.chat, { text: bold("ES TEAMS V1.2 STREAK") + "\n\n\u{1F525} @" + target.split("@")[0] + bold("'s streak:") + " " + days + " day" + (days === 1 ? "" : "s"), mentions: [target], ...channelInfo() }, { quoted: m });
         break;
       }
       case "kick": {
@@ -953,7 +959,7 @@ module.exports = async (sock, m) => {
       }
       case "groupinfo": {
         if (!m.isGroup) throw new Error("This command can only be used in a group.");
-        const _0x10d1d9 = await getGroupMetadata(sock, m.chat), _0x2ee517 = _0x10d1d9.participants.filter((_0x4b9728) => _0x4b9728.admin).length, _0x882360 = _0x10d1d9.creation ? new Date(_0x10d1d9.creation * 1e3).toDateString() : "Unknown", _0x61d88b = bold("ES TEAMS V1 GROUP INFO") + "\n\n" + bold("Name:") + " " + _0x10d1d9.subject + "\n" + bold("Description:") + " " + (_0x10d1d9.desc || "None") + "\n" + bold("Members:") + " " + _0x10d1d9.participants.length + "\n" + bold("Admins:") + " " + _0x2ee517 + "\n" + bold("Created:") + " " + _0x882360;
+        const _0x10d1d9 = await getGroupMetadata(sock, m.chat), _0x2ee517 = _0x10d1d9.participants.filter((_0x4b9728) => _0x4b9728.admin).length, _0x882360 = _0x10d1d9.creation ? new Date(_0x10d1d9.creation * 1e3).toDateString() : "Unknown", _0x61d88b = bold("ES TEAMS V1.2 GROUP INFO") + "\n\n" + bold("Name:") + " " + _0x10d1d9.subject + "\n" + bold("Description:") + " " + (_0x10d1d9.desc || "None") + "\n" + bold("Members:") + " " + _0x10d1d9.participants.length + "\n" + bold("Admins:") + " " + _0x2ee517 + "\n" + bold("Created:") + " " + _0x882360;
         await sendBrandedReply(sock, m, { image: global.botImage, body: _0x61d88b });
         break;
       }
@@ -1037,7 +1043,7 @@ module.exports = async (sock, m) => {
     await react(sock, m, "\u274C");
     const reason = _0x2ec8c3.message || "Something went wrong. Please try again later.";
     const isUsage = /^(Invalid input\.|Usage:)/.test(reason);
-    await plainReply(bold("ES TEAMS V1 " + (isUsage ? "INVALID FORMAT" : "ERROR")) + "\n\n\u274C " + reason).catch(() => {
+    await plainReply(bold("ES TEAMS V1.2 " + (isUsage ? "INVALID FORMAT" : "ERROR")) + "\n\n\u274C " + reason).catch(() => {
     });
     console.error('Command "' + command + '" failed:', _0x2ec8c3 && _0x2ec8c3.stack ? _0x2ec8c3.stack : _0x2ec8c3);
   }

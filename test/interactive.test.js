@@ -18,7 +18,7 @@ const SECTIONS = SIZES.map(([title, n]) => ({ title, commands: Array.from({ leng
 test('every builder produces a message the official Baileys 7.3 generator accepts, with the expected type', async () => {
 	const model = ia.buildModel(SECTIONS);
 	const cases = {
-		listMessage: ia.mainMenuList(model, { prefix: '.', header: 'ES TEAMS V1', footer: 'f' }),
+		listMessage: ia.mainMenuList(model, { prefix: '.', header: 'ES TEAMS V1.2', footer: 'f' }),
 		'listMessage#cat': ia.categoryList(model, 'download', { prefix: '.', footer: 'f', page: 2 }).content,
 		'interactiveMessage#links': ia.linkButtonsContent({ body: 'b', footer: 'f', image: PNG, buttons: ia.splitLinkButtons([{ displayText: 'Open', url: 'https://x.test/a' }]).ok }),
 		'interactiveMessage#quick': ia.replyButtonsContent({ body: 'b', footer: 'f', buttons: [{ id: '.menu', text: 'Menu' }] }),

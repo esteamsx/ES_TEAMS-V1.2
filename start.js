@@ -4,6 +4,7 @@ const { spawn } = require('child_process');
 const BASE_DELAY_MS = 3000;
 const MAX_DELAY_MS = 2 * 60 * 1000;
 const STABLE_AFTER_MS = 60 * 1000;
+try { console.log('Chat theme support:', require('./lib/chatThemePatch').patchChatTheme()); } catch (error) { console.warn('Chat theme support:', error.message); }
 let quickExits = 0;
 let child = null;
 let stopping = false;
