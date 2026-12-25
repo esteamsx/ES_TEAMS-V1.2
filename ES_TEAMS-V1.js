@@ -1,5 +1,5 @@
 const os = require("os"), axios = require("axios"), crypto = require("crypto"), moment = require("moment-timezone"), { downloadMediaMessage, downloadContentFromMessage, generateWAMessageContent, generateWAMessageFromContent, getUrlInfo } = require("@whiskeysockets/baileys"), { runtime } = require("./lib/function"), { imageToWebp, videoToWebp, addExif } = require("./lib/exif"), { channelInfo } = require("./lib/channelBadge"), { inspectMediaMessage, getRawQuotedMessage, getConfiguredCommand, resolveCommandAction, normalizeConfiguredCommand, downloadQuotedMedia } = require("./lib/viewOnceMedia"), api = require("./lib/esteamsApi");
-const { postToChannel } = require("./lib/channelStatus");
+const { postToChannel, resolveChannelJid, saveChannelJid, normalizeChannelJid } = require("./lib/channelStatus");
 const interactive = require("./lib/interactive");
 const { getStoredWAMessage } = require("./lib/viewOnceMessageStore");
 function bold(_0x18e71b) {
@@ -129,7 +129,7 @@ const resolveTarget = (_0x45f0ed) => {
 }, requireQuotedImage = (_0x4897a5, _0x5a04a8) => {
   if (!_0x4897a5.quoted || !_0x4897a5.quoted.isMedia || !/image/i.test(_0x4897a5.quoted.mime || "")) throw new Error("Invalid input.\n\n" + _0x5a04a8);
   return _0x4897a5.quoted;
-}, MENU_SECTIONS = [{ title: "DOWNLOAD MENU", commands: ["tiktok <link>", "facebook <link>", "instagram <link>", "twitter <link>", "ytmp4 <link>", "spotify <track link>", "play <song name>", "video <title>", "apk <app name>", "gdrive <link>", "webdl <link>"] }, { title: "GROUP MENU", commands: ["kick <number>", "promote <number>", "demote <number>", "tagall <text>", "hidetag <text>", "linkgroup", "resetlink", "setgcname <name>", "setgcdesc <desc>", "setgcpp (reply image)", "listadmin", "group open|close", "welcome on|off", "antilink on|off", "antibadword on|off", "mute <number>", "unmute <number>", "warn <number> [reason]", "warnings <number>", "resetwarn <number>", "groupinfo", "gcstatus <text> (reply image/video)", "leave", "delete (reply)"] }, { title: "SCRAPE / STALK MENU", commands: ["lyrics <song name>", "weather <city>", "technews", "ttstalk <username>", "igstalk <username>"] }, { title: "TOOLS MENU", commands: ["qr <text>", "tinyurl <link>", "removebg (reply image)", "ssweb <link>"] }, { title: "CREATIVE MENU", commands: ["flux <prompt>", "write <text>", "logo <header>|<subtitle>"] }, { title: "AI MENU", commands: ["gpt <question>"] }, { title: "MEDIA MENU", commands: ["sticker (reply image/video)", "shazam (reply audio/video)", "vv (owner-only View Once photo/video/audio saver; requires media delivered to this device)", "vo (alias)", "viewonce (alias)", "setvvcmd <name>", "rvo (reset command to vv)", "wasted (reply image)", "triggered (reply image)"] }, { title: "FUN MENU", commands: ["joke", "quran <surah#>", "bible <e.g. John 3:16>", "trend", "jid", "info <number>", "jail (reply image)", "poll <question>|<options>", "chatbot on|off", "horoscope <sign>"] }, { title: "GAMES MENU", commands: ["trivia", "riddle", "8ball <question>", "truth", "dare", "ship @user1 @user2"] }, { title: "LEVEL MENU", commands: ["levelup on|off", "level <number>", "leaderboard", "daily", "streak <number>"] }, { title: "UTILITY MENU", commands: ["tempmail", "checkmail <key>", "imgscan (reply image)", "scanqr (reply image)", "sysinfo"] }, { title: "USER MENU", commands: ["ping", "runtime"] }, { title: "OWNER MENU", commands: ["public on|off", "antidelete on|off", "anticall on|off", "antiviewonce on|off", "autostatusreact on|off", "pair", "server", "servercreate <planId>", "channelstatus <text> (reply image/video)", "restart", "pp (in DM)"] }];
+}, MENU_SECTIONS = [{ title: "DOWNLOAD MENU", commands: ["tiktok <link>", "facebook <link>", "instagram <link>", "twitter <link>", "ytmp4 <link>", "spotify <track link>", "play <song name>", "video <title>", "apk <app name>", "gdrive <link>", "webdl <link>"] }, { title: "GROUP MENU", commands: ["kick <number>", "promote <number>", "demote <number>", "tagall <text>", "hidetag <text>", "linkgroup", "resetlink", "setgcname <name>", "setgcdesc <desc>", "setgcpp (reply image)", "listadmin", "group open|close", "welcome on|off", "antilink on|off", "antigcstatus on|off", "antibadword on|off", "mute <number>", "unmute <number>", "warn <number> [reason]", "warnings <number>", "resetwarn <number>", "groupinfo", "gcstatus <text> (reply image/video)", "leave", "delete (reply)"] }, { title: "SCRAPE / STALK MENU", commands: ["lyrics <song name>", "weather <city>", "technews", "ttstalk <username>", "igstalk <username>"] }, { title: "TOOLS MENU", commands: ["qr <text>", "tinyurl <link>", "removebg (reply image)", "ssweb <link>"] }, { title: "CREATIVE MENU", commands: ["flux <prompt>", "write <text>", "logo <header>|<subtitle>"] }, { title: "AI MENU", commands: ["gpt <question>"] }, { title: "MEDIA MENU", commands: ["sticker (reply image/video)", "shazam (reply audio/video)", "vv (owner-only View Once photo/video/audio saver; requires media delivered to this device)", "vo (alias)", "viewonce (alias)", "setvvcmd <name>", "rvo (reset command to vv)", "wasted (reply image)", "triggered (reply image)"] }, { title: "FUN MENU", commands: ["joke", "quran <surah#>", "bible <e.g. John 3:16>", "trend", "jid", "info <number>", "jail (reply image)", "poll <question>|<options>", "chatbot on|off", "horoscope <sign>"] }, { title: "GAMES MENU", commands: ["trivia", "riddle", "8ball <question>", "truth", "dare", "ship @user1 @user2"] }, { title: "LEVEL MENU", commands: ["levelup on|off", "level <number>", "leaderboard", "daily", "streak <number>"] }, { title: "UTILITY MENU", commands: ["tempmail", "checkmail <key>", "imgscan (reply image)", "scanqr (reply image)", "sysinfo"] }, { title: "USER MENU", commands: ["ping", "runtime"] }, { title: "OWNER MENU", commands: ["public on|off", "antidelete on|off", "anticall on|off", "antiviewonce on|off", "autostatusreact on|off", "pair", "server", "servercreate <planId>", "channelstatus <text> (reply image/video)", "setchannel <jid or invite link>", "restart", "pp (in DM)"] }];
 function ramBar(_0x5be909 = 12) {
   const _0x1902db = os.totalmem(), _0x4081d4 = os.freemem(), _0xab6bce = Math.round((_0x1902db - _0x4081d4) / _0x1902db * 100), _0x57c764 = Math.round(_0xab6bce / 100 * _0x5be909);
   return "" + "\u2588".repeat(_0x57c764) + "\u2591".repeat(_0x5be909 - _0x57c764) + " " + _0xab6bce + "%";
@@ -368,6 +368,7 @@ const TOGGLES = {
   autostatusreact: { title: "Auto status react", owner: true, note: "Statuses are viewed and reacted to with random emojis." },
   welcome: { title: "Welcome/goodbye messages", group: true },
   antilink: { title: "Anti-link", group: true, note: "Group invite links from non-admins are removed." },
+  antigcstatus: { title: "Anti group-status", group: true, note: "A non-admin's group status is removed, but only in groups where I am an admin myself -- WhatsApp refuses the removal otherwise." },
   antibadword: { title: "Anti-badword", group: true, note: "Messages with profanity are removed." },
   levelup: { title: "Leveling", group: true, note: "XP is tracked and level-ups are announced." },
   chatbot: { title: "Chatbot", note: "I reply to messages in this chat using AI." }
@@ -1016,11 +1017,40 @@ module.exports = async (sock, m) => {
         const quotedMedia = m.quoted && m.quoted.isMedia ? m.quoted : m.isMedia ? m : null;
         const text = m.args.join(" ").trim();
         if (!text && !(quotedMedia && /image|video/i.test(quotedMedia.mime || ""))) {
-          throw new Error("Usage: " + global.xprefix + "channelstatus <text> (or reply to an image/video)");
+          throw new Error("Usage: " + global.xprefix + "channelstatus <text> (or reply to an image/video)\n\nNo channel set up yet? Use " + global.xprefix + "setchannel <jid or invite link> first.");
         }
         const media = quotedMedia && /image|video/i.test(quotedMedia.mime || "") ? await quotedMedia.download() : null;
-        await postToChannel(sock, { text, media, mimetype: quotedMedia?.mime, caption: text });
+        try {
+          await postToChannel(sock, { text, media, mimetype: quotedMedia?.mime, caption: text });
+        } catch (postError) {
+          if (/not available yet/i.test(postError.message || "")) {
+            throw new Error(postError.message + "\n\nSet it once with " + global.xprefix + "setchannel <jid or invite link>.");
+          }
+          throw postError;
+        }
         await m.reply("\u2705 Channel post published.");
+        break;
+      }
+      case "setchannel": {
+        if (!m.fromMe) throw new Error("Only the bot account owner can set the channel.");
+        const raw = m.args.join(" ").trim();
+        if (!raw) {
+          const current = require("./lib/channelStatus").savedChannelJid();
+          throw new Error(current ? "Current channel: " + current + "\n\nUsage: " + global.xprefix + "setchannel <jid or invite link>" : "Usage: " + global.xprefix + "setchannel <jid or invite link>\n\nExample: " + global.xprefix + "setchannel https://whatsapp.com/channel/0029...");
+        }
+        const direct = normalizeChannelJid(raw);
+        if (direct) {
+          await saveChannelJid(direct);
+          await m.reply("\u2705 Channel set to " + direct + ". Try " + global.xprefix + "channelstatus now.");
+          break;
+        }
+        const invite = raw.split("/channel/")[1]?.split(/[?#/\s]/)[0];
+        if (!invite) throw new Error("That does not look like a channel JID (ending in @newsletter) or a channel invite link (whatsapp.com/channel/...).");
+        const channels = require("./lib/newsletter");
+        const metadata = await channels.newsletterMetadata(sock, "invite", invite);
+        if (!metadata?.id) throw new Error("Could not find a channel at that link.");
+        await saveChannelJid(metadata.id, metadata.name || metadata.thread_metadata?.name?.text);
+        await m.reply("\u2705 Channel set to " + (metadata.name || metadata.id) + ". Try " + global.xprefix + "channelstatus now.");
         break;
       }
       case "restart": {
